@@ -26,7 +26,7 @@ In section 4.3, when discussing partial failure, Waldo et al. write, "Not only i
 
 ### Q2
 
-*(Contributed by [@jabowen](https://github.com/jabowen)*
+*(Contributed by [@jabowen](https://github.com/jabowen))*
 
 Section 6 of the paper mentions that NFS uses a centralized resource manager, and because of that could be argued to not be a "genuinely distributed" system.  Do you think that use of a centralized resource manager makes NFS a non-distributed system?  Why or why not?
 
