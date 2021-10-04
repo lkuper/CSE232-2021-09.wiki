@@ -1,8 +1,8 @@
 # Discussion for: Jim Waldo et al., "A Note on Distributed Computing" (1994)
 
 ## Paper overview
+Good introduction to distributed systems! Latency is in a very different place than it was back then. This paper is really prophetic in a lot of ways. Very old systems, talking about novel systems (distributed), tries to implement old techniques on new problem. 
 
-(to be filled in by scribes)
 
 ## Discussion questions
 
@@ -11,8 +11,10 @@
 What do Waldo et al. say are the major differences between local computing and distributed computing?  Which of these differences do they say is most fundamental?  Which do they say is least fundamental?
 
 #### Discussion summary for Q0
+Partial Failures and concurrency is the most fundamental issue. Latency and memory acces is the least fundamental.
 
-(to be filled in by scribes)
+Class:
+Partial failure and concurrency is the biggest issue. 
 
 ### Q1
 
@@ -22,7 +24,11 @@ In section 4.3, when discussing partial failure, Waldo et al. write, "Not only i
 
 #### Discussion summary for Q1
 
-(to be filled in by scribes)
+Very good question! In HPC systems there is a checkpointing approach. But it very much depends in different types of distributed computing. 
+
+
+Class:
+Common agents can fail just as well due to being part of the network. All to All connections can help in this space, gets rid of who watches the watchman problem. Centralized resource managers can be error prone due to failures in connection and network partition. Perfect failure detection is impossible in an asynchronous system. There is no common agent that determines what failures occurs. 
 
 ### Q2
 
@@ -32,7 +38,11 @@ Section 6 of the paper mentions that NFS uses a centralized resource manager, an
 
 #### Discussion summary for Q2
 
-(to be filled in by scribes)
+NFS is very localized it doesnt network. Does map reduce count as having a centralized manager?
+
+Class:
+If there is a centralized resource manager, asking nodes to keep up with agents.
+What about hybrid systems with some peer to peer communication. Decentralized algorithms are a subset of distributed systems. If you are going to have centralization there is a compromise
 
 ### Q3
 
@@ -44,7 +54,11 @@ Based on your experience and intuition, how would you characterize the differenc
 
 #### Discussion summary for Q3
 
-(to be filled in by scribes)
+If sequence matters its a problem with multhreading
+
+
+Class:
+There are a lot of concepts that are shared between parralelization and distributed computing, distinction is failure. Paper is dismissing how hard it is to do shared memory processing. You could force sequencing in a single system but that kinda defeats the point. 
 
 ## Errata
 
