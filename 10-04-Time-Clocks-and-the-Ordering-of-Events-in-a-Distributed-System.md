@@ -6,9 +6,17 @@
 
 ## Discussion questions
 
+### Q0 (warm-up question)
+
+This paper has a section called "Ordering the Events Totally" that contains several distinct ideas.  If you were to insert a couple more subsection headings to make the paper easier to digest, what would those headings be?
+
+#### Discussion summary for Q0
+
+(to be filled in by scribes)
+
 ### Q1
 
-TBA
+This paper defines the happens-before relation on *events*, which is the same definition of happens-before that we talked about in class.  However, one can also define a happens-before relation on *messages*.  There's a clue about this in the paper ("we identify a message with the event of sending it"), but not a complete definition.  How could one define a happens-before relation on messages?  (Hint: There should be three parts to the definition, just like for events.)
 
 #### Discussion summary for Q1
 
@@ -16,7 +24,9 @@ TBA
 
 ### Q2
 
-TBA
+*(Contributed by [@Donnie-Stewart](https://github.com/Donnie-Stewart))*
+
+The first paper reading in this class by Waldo et al. covered several fundamental differences between local and distributed systems. Which of these differences were also highlighted in this paper and accounted for in Lamport's proposed algorithms (for logical clocks, mutual exclusion, etc.)? Which were left out? How do the problems that were left out affect how Lamport's proposals can be implemented in practice?
 
 #### Discussion summary for Q2
 
@@ -24,12 +34,19 @@ TBA
 
 ### Q3
 
-TBA
+Decades after this paper was published, Lamport [wrote](http://lamport.azurewebsites.net/pubs/pubs.html#time-clocks):
+
+> So, I wrote this paper, which is about how to implement an arbitrary distributed state machine.  As an illustration, I used the simplest example of a distributed system I could think of--a distributed mutual exclusion algorithm. 
+> 
+> This is my most often cited paper.  Many computer scientists claim to have read it.  But I have rarely encountered anyone who was aware that the paper said anything about state machines.  People seem to think that it is about either the causality relation on events in a distributed system, or the distributed mutual exclusion problem.  People have insisted that there is nothing about state machines in the paper.  I've even had to go back and reread it to convince myself that I really did remember what I had written.
+
+My experience matches Lamport's: the stuff about state machines is not the part of the paper that most people who have read it seem to remember!  Why do you think it is that what Lamport said was the essential idea in this paper is not actually what most readers remember about it?
+
+(You can [read the rest of Lamport's commentary if you like](http://lamport.azurewebsites.net/pubs/pubs.html#time-clocks), but it's not necessary to answer this question.)
 
 #### Discussion summary for Q3
 
 (to be filled in by scribes)
-
 
 ## Errata
 
