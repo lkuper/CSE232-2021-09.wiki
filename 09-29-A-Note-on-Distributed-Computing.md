@@ -12,7 +12,18 @@ What do Waldo et al. say are the major differences between local computing and d
 
 #### Discussion summary for Q0
 
-(to be filled in by scribes)
+Waldo et al. discuss four major differences between distributed and local computing: Latency, Memory Access, Partial Failures, and Concurrency. In order of least to most fundamental:
+
+1. **Latency** - Since there are delays when invoking distributed objects vs. local objects, the amount of time it takes to
+actually invoke a distributed object needs to be factored into design considerations. In principle, hardware advances can mitigate or remove the impact of latency.
+
+2. **Memory Access** - This largely has to do with pointer management. If one tries to hide pointer management of remote objects, and ease the burden on programmers, errors are bound to occur. On the other hand, making pointer and memory management more explicit requires programmers learn how to work with such tools, and thus makes their task more difficult.
+
+3. **Partial Failures** - In a distributed system, it is possible for a link or node to fail in the network, while others continue, which is _largely_ not the case in local computing. Such partial failures are difficult to diagnose: because any common agent designed to observe and report failures is, itself, a node in the network, it is entirely possible the agent itself, or its communication link fails. In this scenario, there is no way to diagnose the cause of failure, without yet another common agent (which is still apart of the network!).
+
+4. **Concurrency** - Since distributed objects must handle concurrent invocations, all objects must have some concurrent semantics. The issue at hand is that _all_ objects need the same semantics for dealing with concurrency, else there will be inconsistencies between different distributed objects after the same set concurrent object invocations. 
+
+Largely, the most fundamental points to distributed systems are issues (3) and (4). These issues cannot be "papered over" by hardware advances in the same way as issues (1) and (2), at least in principle. 
 
 ### Q1
 
