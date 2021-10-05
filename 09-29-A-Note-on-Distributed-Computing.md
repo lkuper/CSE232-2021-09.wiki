@@ -12,7 +12,8 @@ What do Waldo et al. say are the major differences between local computing and d
 
 #### Discussion summary for Q0
 
-(to be filled in by scribes)
+Latency, memory Access, partial failure and concurrency were the major differences highlighted in the paper. According to the authors, partial failure and concurreny issues were the most fundamental ones since the other differences could be masked with local computing paradigm but masking partial failure and concurrency did not seem logically possible.
+
 
 ### Q1
 
@@ -22,7 +23,21 @@ In section 4.3, when discussing partial failure, Waldo et al. write, "Not only i
 
 #### Discussion summary for Q1
 
-(to be filled in by scribes)
+Reason that a component's failure cannot be detected in distributed systems?
+1. Difficult to tell the nature of failure - networks or hardware?
+2. Design paradigms to handle concurrent failures and differentiate them is difficult at global level
+
+Issues with installing commong agents:
+1. What if these agents fail? Do you need new components to monitor these agents?
+2. Painstaking to implement
+
+Other discussed systems: ALL  to All nodes connections.
+
+Issues with all to all : 
+1. Scaling
+2. Network partitions will split them into unsynced network groups
+
+
 
 ### Q2
 
@@ -32,7 +47,9 @@ Section 6 of the paper mentions that NFS uses a centralized resource manager, an
 
 #### Discussion summary for Q2
 
-(to be filled in by scribes)
+The definition of using centralized resource manager does not make a system distributed is the perspective of the authors, which was used in the context of criticizing the NFS. There is no fixed definition for a distributed systems.
+
+Lindsey's claim: Both decentralized systems (one without centralized resource manager) and systems using centralized resource manager can be subset of distributed systems.
 
 ### Q3
 
