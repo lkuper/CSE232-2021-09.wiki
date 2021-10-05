@@ -2,7 +2,9 @@
 
 ## Paper overview
 
-(to be filled in by scribes)
+The paper talks about implmentation of object oriented paradigm in local and distributed systems and the risk involved in ignoring their differences. The authors are critical of the unified object model used in local computing development adopted to build distributed systems without addressing the latter's concern. The Unified Object Model papers over issues like latency, memory handling, concurrency, and partial failures in distributed Systems.
+
+Throughout the paper, the authors emphasize on being aware of the differences between local vs. distributed computing while adopting object oriented paradigm for distributed systems.
 
 ## Discussion questions
 
@@ -25,7 +27,7 @@ In section 4.3, when discussing partial failure, Waldo et al. write, "Not only i
 
 Reason that a component's failure cannot be detected in distributed systems?
 1. Difficult to tell the nature of failure - networks or hardware?
-2. Design paradigms to handle concurrent failures and differentiate them is difficult at global level
+2. Design paradigms to handle concurrent failures and differentiating them is difficult at global level
 
 Issues with installing commong agents:
 1. What if these agents fail? Do you need new components to monitor these agents?
@@ -61,7 +63,7 @@ Based on your experience and intuition, how would you characterize the differenc
 
 #### Discussion summary for Q3
 
-(to be filled in by scribes)
+Scheduled non determinancy exists in multi threaded computing in single machine shared-memory multi-threaded programming. We have multi cores which run different processes which make it a distributed computing problem. We disagree with Waldo et al. on this.
 
 ## Errata
 
