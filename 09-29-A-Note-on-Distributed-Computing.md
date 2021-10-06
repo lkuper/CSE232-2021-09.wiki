@@ -141,11 +141,11 @@ wouldn't be a trivial task, and yields indeterminacy.
 
 Running list of typos / issues found in the paper:
 
-  * (to be filled in by scribes, if any)
+  * None found
 
 ## Other
 
 Any interesting points or questions from the group discussion that didn't fit
 above:
 
-  * (to be filled in by scribes, if any)
+  * Section 8 is an interested read
