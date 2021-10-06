@@ -148,4 +148,4 @@ Running list of typos / issues found in the paper:
 Any interesting points or questions from the group discussion that didn't fit
 above:
 
-  * Section 8 is an interested read
+  * Section 8 is an interesting read
