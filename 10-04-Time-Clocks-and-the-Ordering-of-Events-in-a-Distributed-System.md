@@ -21,6 +21,12 @@ Some ideas we had for subsection headings are:
 - Implementing State Machines with Logical Clocks
 - Shortcomings of Logical Clocks
 
+**Group 10 Notes (scribe originally from group 6)**
+- clock condition
+- Distributed Algorithm (the main logic) 
+- Mutual Exclusion
+- Statement Machines
+
 ### Q1
 
 This paper defines the happens-before relation on *events*, which is the same definition of happens-before that we talked about in class.  However, one can also define a happens-before relation on *messages*.  There's a clue about this in the paper ("we identify a message with the event of sending it"), but not a complete definition.  How could one define a happens-before relation on messages?  (Hint: There should be three parts to the definition, just like for events.)
@@ -35,6 +41,13 @@ We came up with the following rules:
 2. On a process P, if a message M1 is received before P sends M2, M1 -> M2.
 3. If M1 -> M2 and M2 -> M3, then M1 -> M3.
 
+**Group 10 Notes**
+The rules we have are more generic, but they share similar logic as what has been discussed in class:
+1. A send-receive pair
+2. Time counts = Receive time - send time + delay
+3. Current msg start time must happen after the previous msg end time
+
+
 ### Q2
 
 *(Contributed by [@Donnie-Stewart](https://github.com/Donnie-Stewart))*
@@ -46,7 +59,10 @@ The first paper reading in this class by Waldo et al. covered several fundamenta
 (to be filled in by scribes)
 
 **Group 5 Notes**
-We thought that Lamport didn't really consider partial failure or shared memory, but definitely addressed latency and concurrency. As for why he left out partial failur or shared memory, this was more of a theory paper which aimed to present one solution to solving latency and concurrency. It doesn't pretend to have a solution to partial failure, as that's simply not the point of the paper. The idea instead is that one could use Lamport's logical clocks along with some other solution for partial failure and come up with a better overall system. As for shared memory, that was a concern that we think was especially applicable to people interested in developing real world applications, especially object oriented ones, like Waldo et al.
+We thought that Lamport didn't really consider partial failure or shared memory, but definitely addressed latency and concurrency. As for why he left out partial failure or shared memory, this was more of a theory paper which aimed to present one solution to solving latency and concurrency. It doesn't pretend to have a solution to partial failure, as that's simply not the point of the paper. The idea instead is that one could use Lamport's logical clocks along with some other solution for partial failure and come up with a better overall system. As for shared memory, that was a concern that we think was especially applicable to people interested in developing real world applications, especially object oriented ones, like Waldo et al.
+
+**Group 10 Notes**
+We also thought the partial failure is not addressed algorithmically, and mutual exclusion will simply no longer work if encounter failures. This looks more like a total failure to us. Lamport also ignores the Memory access part, but put more focus on concurrency issue happening in the mutual exclusion part.
 
 ### Q3
 
@@ -67,6 +83,8 @@ My experience matches Lamport's: the stuff about state machines is not the part 
 **Group 5 Notes**
 We think this is primarily because he doesn't highlight the state machine content in the abstract or give it a very front facing role in the paper. Furthermore, in our opinion it seems like the Lamport clocks were simply a more useful idea than the state machine ideas, even if Lamport thought differently.
 
+**Group 10 Notes**
+We also agree what Group 5 has said, and we think the way he explains everything is showing the state machine and mutex as an entire application, so the focus of the paper is shifted because of that.
 ## Errata
 
 Running list of typos / issues found in the paper:
