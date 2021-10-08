@@ -14,6 +14,13 @@ This paper has a section called "Ordering the Events Totally" that contains seve
 
 (to be filled in by scribes)
 
+**Group 5 Notes:**
+Some ideas we had for subsection headings are:
+- Creating a Total Ordering
+- Resolving Mutual Exclusion with Logical Clocks
+- Implementing State Machines with Logical Clocks
+- Shortcomings of Logical Clocks
+
 ### Q1
 
 This paper defines the happens-before relation on *events*, which is the same definition of happens-before that we talked about in class.  However, one can also define a happens-before relation on *messages*.  There's a clue about this in the paper ("we identify a message with the event of sending it"), but not a complete definition.  How could one define a happens-before relation on messages?  (Hint: There should be three parts to the definition, just like for events.)
@@ -21,6 +28,12 @@ This paper defines the happens-before relation on *events*, which is the same de
 #### Discussion summary for Q1
 
 (to be filled in by scribes)
+
+**Group 5 Notes**
+We came up with the following rules:
+1. On a process P, if a message M1 is sent before M2, M1 -> M2.
+2. On a process P, if a message M1 is received before P sends M2, M1 -> M2.
+3. If M1 -> M2 and M2 -> M3, then M1 -> M3.
 
 ### Q2
 
@@ -31,6 +44,9 @@ The first paper reading in this class by Waldo et al. covered several fundamenta
 #### Discussion summary for Q2
 
 (to be filled in by scribes)
+
+**Group 5 Notes**
+We thought that Lamport didn't really consider partial failure or shared memory, but definitely addressed latency and concurrency. As for why he left out partial failur or shared memory, this was more of a theory paper which aimed to present one solution to solving latency and concurrency. It doesn't pretend to have a solution to partial failure, as that's simply not the point of the paper. The idea instead is that one could use Lamport's logical clocks along with some other solution for partial failure and come up with a better overall system. As for shared memory, that was a concern that we think was especially applicable to people interested in developing real world applications, especially object oriented ones, like Waldo et al.
 
 ### Q3
 
@@ -47,6 +63,9 @@ My experience matches Lamport's: the stuff about state machines is not the part 
 #### Discussion summary for Q3
 
 (to be filled in by scribes)
+
+**Group 5 Notes**
+We think this is primarily because he doesn't highlight the state machine content in the abstract or give it a very front facing role in the paper. Furthermore, in our opinion it seems like the Lamport clocks were simply a more useful idea than the state machine ideas, even if Lamport thought differently.
 
 ## Errata
 
