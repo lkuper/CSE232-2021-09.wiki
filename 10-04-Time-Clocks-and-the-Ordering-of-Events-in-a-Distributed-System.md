@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-The paper outlines a theoretical framework for understanding how events within a distributed system should be ordered. It starts by outlining the partial ordering of events which essentially says an event a happens before an event b. It denotes this using a->b. The paper then characterizes logical clocks, which assign a clock process to an ordered process, such that if a->b, then C(a)  < C(b).
+The paper outlines a theoretical framework for understanding how events within a distributed system should be ordered. It starts by outlining the partial ordering of events which essentially says an event a happens before an event b. It denotes this using a->b. The paper then characterizes logical clocks, which assigns a clock process to an ordered process, such that if a->b, then C(a) < C(b).
 
 ## Discussion questions
 
