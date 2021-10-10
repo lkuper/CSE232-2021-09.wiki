@@ -33,6 +33,13 @@ Our group came up with the following titles:
 - Mutual Exclusion
 - Statement Machines
 
+**Group 4 Notes: **
+- Clock Conditions
+- Total vs Partial Ordering
+- Mutual Exclusion
+- State Machine
+- Shortcomings of Logical Clocks
+
 ### Q1
 
 This paper defines the happens-before relation on *events*, which is the same definition of happens-before that we talked about in class.  However, one can also define a happens-before relation on *messages*.  There's a clue about this in the paper ("we identify a message with the event of sending it"), but not a complete definition.  How could one define a happens-before relation on messages?  (Hint: There should be three parts to the definition, just like for events.)
@@ -58,6 +65,11 @@ The rules we have are more generic, but they share similar logic as what has bee
 2. Time counts = Receive time - send time + delay
 3. Current msg start time must happen after the previous msg end time
 
+**Group 4 Notes**
+1. For a given process P, if a message M1 is sent before M2, then M1 -> M2 (or) send(M1) -> send(M2).
+2. For a given process P, if a message M1 is received before Message M2 is sent, then M1 -> M2.
+3. If Message M1 is sent before Message M2 (M1 -> M2) and Message M2 is sent before Message M3 (M2 -> M3), then M1 -> M3.
+
 
 ### Q2
 
@@ -79,6 +91,9 @@ We feel that the largest part left out that would impact the algorithm would be 
 
 **Group 10 Notes**
 We also thought the partial failure is not addressed algorithmically, and mutual exclusion will simply no longer work if encounter failures. This looks more like a total failure to us. Lamport also ignores the Memory access part, but put more focus on concurrency issue happening in the mutual exclusion part.
+
+**Group 4 Notes**
+During our discussion, we agreed that Partial Failure and Shared Memory is not talked about by Lamport. The paper discusses about Latency and Concurrency implicitly while discussing about Partial Ordering, existence of multiple processes and ways to achieve serialization. We felt that a section dedicated to dealing with Partial Failure could help as the algorithms mentioned in the paper are indeed susceptible to failure and in cause a failure occurs, it could lead to entire collapse of the system.
 
 ### Q3
 
@@ -104,6 +119,11 @@ In the discussions in group 7 we concluded that perhaps the order in which the p
 
 **Group 10 Notes**
 We also agree what Group 5 has said, and we think the way he explains everything is showing the state machine and mutex as an entire application, so the focus of the paper is shifted because of that.
+
+**Group 4 Notes**
+Our group had similar views to that of Group 5 and 7 as we felt that the focus was not on State Machines as they were not even mentioned in the abstract. The paper felt like it more concerned with explaining the working of Logical Clocks and how it solves problems and Mutual Exclusion and State Machine were just the applications of logical clocks. In fact, in one of his talks, Lamport himself says that some people though that the main idea of the paper was to discuss about partial ordering and some people though that the paper was about distributed mutual exclusion, but almost nobody thought that it was about state machines. 
+Link to Lamport's talk: https://www.youtube.com/watch?v=nfRouGH0oMg
+
 ## Errata
 
 Running list of typos / issues found in the paper:
