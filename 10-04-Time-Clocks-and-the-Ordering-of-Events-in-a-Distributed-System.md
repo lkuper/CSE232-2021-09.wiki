@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-(to be filled in by scribes)
+The paper outlines a theoretical framework for understanding how events within a distributed system should be ordered. It starts by outlining the partial ordering of events which essentially says an event a happens before an event b. It denotes this using a->b. The paper then characterizes logical clocks, which assign a clock process to an ordered process, such that if a->b, then C(a)  < C(b).
 
 ## Discussion questions
 
@@ -15,12 +15,12 @@ This paper has a section called "Ordering the Events Totally" that contains seve
 Some of the subsection headings discussed in class were:
 - Creating a Total Ordering
 - Total vs Partial Ordering
-- Why do we need ordering?
+- Why do we need Ordering?
 - Clock Conditions
 - Distributed Algorithm (the main logic)
 - Resolving Mutual Exclusion with Logical Clocks
 - Mutual Exclusion
-- Using ordering to solve the mutual exclusion problem
+- Using Ordering to solve the mutual exclusion problem
 - Implementing State Machines with Logical Clocks
 - Shortcomings of Logical Clocks
 
@@ -43,7 +43,7 @@ The first paper reading in this class by Waldo et al. covered several fundamenta
 
 #### Discussion summary for Q2
 
-We all agreed that Lamport did not address partial failure or shared memory in his paper, but did address concurrency. However, there was some debate about whether or not he addressed latency, with some arguing that it was implicitly addressed in what was a more theory oriented paper while others thought he had not addressed it thoroughly enough. Some of us felt that these shortcomings definitely weakened the paper and concepts as a whole, as they leave pretty substantial failure points in his algorithms. Others thought that while he abstracted away certain issues, the issues he did address were solved very thoroughly. However, other techniques would need to be developed to address the remaining issues before these techniques were feasible in practice instead of in theory.
+We all agreed that Lamport did not address partial failure or shared memory in his paper, but did address concurrency. However, there was some debate about whether or not he addressed latency, with some arguing that it was implicitly addressed in what was a more theory-oriented paper while others thought he had not addressed it thoroughly enough. Some of us felt that these shortcomings definitely weakened the paper and concepts as a whole, as they leave pretty substantial failure points in his algorithms. Others thought that while he abstracted away certain issues, the issues he did address were solved very thoroughly. However, other techniques would need to be developed to address the remaining issues before these techniques were feasible in practice instead of in theory.
 
 ### Q3
 
@@ -51,7 +51,7 @@ Decades after this paper was published, Lamport [wrote](http://lamport.azurewebs
 
 > So, I wrote this paper, which is about how to implement an arbitrary distributed state machine.  As an illustration, I used the simplest example of a distributed system I could think of--a distributed mutual exclusion algorithm. 
 > 
-> This is my most often cited paper.  Many computer scientists claim to have read it.  But I have rarely encountered anyone who was aware that the paper said anything about state machines.  People seem to think that it is about either the causality relation on events in a distributed system, or the distributed mutual exclusion problem.  People have insisted that there is nothing about state machines in the paper.  I've even had to go back and reread it to convince myself that I really did remember what I had written.
+> This is my most often cited paper.  Many computer scientists claim to have read it.  But I have rarely encountered anyone who was aware that the paper said anything about state machines.  People seem to think that it is about either the causality relation on events in a distributed system or the distributed mutual exclusion problem.  People have insisted that there is nothing about state machines in the paper.  I've even had to go back and reread it to convince myself that I really did remember what I had written.
 
 My experience matches Lamport's: the stuff about state machines is not the part of the paper that most people who have read it seem to remember!  Why do you think it is that what Lamport said was the essential idea in this paper is not actually what most readers remember about it?
 
@@ -61,12 +61,12 @@ My experience matches Lamport's: the stuff about state machines is not the part 
 
 The consensus in our discussions was that this was primarily a structural issue with the paper. It's hard to expect a reader to think that a concept is central to the paper when it is not highlighted in the abstract or even broken out into its own section. We also thought that he was somewhat a victim of his own success, in that he had quite a few groundbreaking ideas in this paper. While the state machines were definitely an interesting concept, many of the other concepts were just as, if not more, interesting. As an author, you can't really control how people interpret your work, and this is definitely the case with this paper. 
 
-The video below might be of interest as well, in which Lamport himself says in one of his talks that some people thought that the main idea of the paper was to discuss about partial ordering and some people though that the paper was about distributed mutual exclusion, but almost nobody thought that it was about state machines. 
+The video below might be of interest as well, in which Lamport himself says in one of his talks that some people thought that the main idea of the paper was to discuss partial ordering, and some people thought that the paper was about distributed mutual exclusion, but almost nobody thought that it was about state machines. 
 Link to Lamport's talk: https://www.youtube.com/watch?v=nfRouGH0oMg
 
 ## Errata
 
-Running list of typos / issues found in the paper:
+Running list of typos/issues found in the paper:
 
 N/A
   
