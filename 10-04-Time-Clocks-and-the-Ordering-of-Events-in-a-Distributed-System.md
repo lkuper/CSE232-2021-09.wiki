@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-The paper outlines a theoretical framework for understanding how events within a distributed system should be ordered. It starts by outlining the partial ordering of events which essentially says an event a happens before an event b. It denotes this using a->b. The paper then characterizes logical clocks, which assigns a clock process to an ordered process, such that if a->b, then C(a) < C(b).
+The paper outlines a theoretical framework for understanding how events within a distributed system should be ordered. It starts by outlining the partial ordering of events which essentially says an event a happens before an event b. It denotes this using the happens before relation, a->b. The paper then characterizes logical clocks, which have a useful property called the Clock condition stating that if a -> b, the logical clock of a must be less than the logical clock of b. With these definitions in place, Lamport defines a type of logical clock satisfying this Clock condition, which we will call Lamport Clocks, and shows how these can be used to define a total ordering for events in a distributed system. Finally, Lamport covers various applications of these logical clocks, such as resolving mutual exclusion and implementing a distributed state machine. 
 
 ## Discussion questions
 
