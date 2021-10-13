@@ -32,11 +32,16 @@ The last paragraph of section 3 states that Lamport time cannot prove events are
 #### Discussion summary for Q2
 
 (to be filled in by scribes)
-There are certain scenarios where the overhead of vector clocks is not feasible/not worthwhile, like:
+
+Lamport Clock doesn't provide as much detail on causality as vector clocks, so if causality is a key focus of the system, then vector clock is a worth-taking approach.
+
+But there are certain scenarios where the overhead of vector clocks is not feasible/not worthwhile, like:
 1. A grow-only data structure that has no deletions -- this may not even need logical clocks
 2. An embedded system, low-memory environment, that is always ON -- one could stick to Lamport clocks here
 3. An alternative to vector clocks could be using Lamport clocks + some additional info about each process
 4. Another alternative could be to mix Lamport clocks and Vector clocks, where leaf nodes (low-memory/low-compute systems that are far away from the central hub(s) could operate using Lamport clocks, but intermediate and central systems, with beefier memory and compute, could synchronize using vector clocks.
+
+
 
 ### Q3
 
