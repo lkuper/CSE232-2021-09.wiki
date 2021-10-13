@@ -13,12 +13,13 @@
 In Figure 1 of the paper, events `e_12` and `e_13` are message sends, while `e_21` and `e_22` are message receives. Notice that from the perspective of `P_2`, the messages were received (and possibly delivered) in an opposite order than they were sent. While in class we talked about how to implement FIFO delivery and causal delivery, are there scenarios where we might want to allow messages to be delivered out of order like this?
 
 #### Discussion summary for Q1
-
+In a very general sense, any messages that modify information that are independent to other message (for example if one message is modifying X, the other message is not using X), they can be delivered out of order and delivered before the later usage of that information.
 (to be filled in by scribes)
 A couple of scenarios where order might not matter:
 1. An associative set of operations, like (a + b) + c = a + (b + c). So, if message 'a' is delayed and 'b' and 'c' have arrived, one could compute (b + c) first, instead of waiting for 'a'.
 2. A scenario where the client-database interactions have no intersections, i.e. if the client is updating different key-value stores in the database, or the end result is a set (like adding items to a virtual e-shopping cart) - where order does not matter.
 3. A scenario that consists of query-only operations.
+
 
 ### Q2
 
