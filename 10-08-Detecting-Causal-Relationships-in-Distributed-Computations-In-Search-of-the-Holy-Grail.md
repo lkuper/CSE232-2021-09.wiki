@@ -60,6 +60,8 @@ Couple of ways to define 'consistency':
 1. Causal consistency -- "all processes agree on the order of causally-related operations" [Wikipedia](https://en.wikipedia.org/wiki/Causal_consistency)
 2. Strong consistency -- "all nodes in a system have the same amount of data."
 3. ?? consistency -- an abstract way of looking at consistency -- a system is consistent if it generates the same output for the same input and algorithm, in a 'reasonably similar' amount of time.
+4. eventual consistency -- "if updates stop arriving, replicas eventually agree"
+5. Consistency on the previous paper -- mutual exclusion/synchronization
 
 ## Errata
 
