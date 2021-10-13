@@ -15,6 +15,10 @@ In Figure 1 of the paper, events `e_12` and `e_13` are message sends, while `e_2
 #### Discussion summary for Q1
 
 (to be filled in by scribes)
+A couple of scenarios where order might not matter:
+1. An associative set of operations, like (a + b) + c = a + (b + c). So, if message 'a' is delayed and 'b' and 'c' have arrived, one could compute (b + c) first, instead of waiting for 'a'.
+2. A scenario where the client-database interactions have no intersections, i.e. if the client is updating different key-value stores in the database, or the end result is a set (like adding items to a virtual e-shopping cart) - where order does not matter.
+3. A scenario that consists of query-only operations.
 
 ### Q2
 
@@ -25,6 +29,11 @@ The last paragraph of section 3 states that Lamport time cannot prove events are
 #### Discussion summary for Q2
 
 (to be filled in by scribes)
+There are certain scenarios where the overhead of vector clocks is not feasible/not worthwhile, like:
+1. A grow-only data structure that has no deletions -- this may not even need logical clocks
+2. An embedded system, low-memory environment, that is always ON -- one could stick to Lamport clocks here
+3. An alternative to vector clocks could be using Lamport clocks + some additional info about each process
+4. Another alternative could be to mix Lamport clocks and Vector clocks, where leaf nodes (low-memory/low-compute systems that are far away from the central hub(s) could operate using Lamport clocks, but intermediate and central systems, with beefier memory and compute, could synchronize using vector clocks.
 
 ### Q3
 
@@ -39,6 +48,10 @@ With your group, brainstorm ways in which you've heard the term "consistency" us
 #### Discussion summary for Q3
 
 (to be filled in by scribes)
+Couple of ways to define 'consistency':
+1. Causal consistency -- "all processes agree on the order of causally-related operations" [Wikipedia](https://en.wikipedia.org/wiki/Causal_consistency)
+2. Strong consistency -- "all nodes in a system have the same amount of data."
+3. ?? consistency -- an abstract way of looking at consistency -- a system is consistent if it generates the same output for the same input and algorithm, in a 'reasonably similar' amount of time.
 
 ## Errata
 
