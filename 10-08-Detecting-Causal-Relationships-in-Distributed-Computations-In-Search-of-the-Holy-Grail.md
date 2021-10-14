@@ -20,7 +20,7 @@ In a very general sense, any message that modifies information independent of ot
 A couple of scenarios where order might not matter:
 1. An associative set of operations, like (a + b) + c = a + (b + c). So, if message 'a' is delayed and 'b' and 'c' have arrived, one could compute (b + c) first, instead of waiting for 'a'.
 2. A scenario where the client-database interactions have no intersections, i.e. if the client is updating different key-value stores in the database, or the end result is a set (like adding items to a virtual e-shopping cart) - where order does not matter.
-3. A scenario that consists of query-only operations.
+3. A scenario that consists of query-only operations, i.e, read-only events.
 
 
 ### Q2
