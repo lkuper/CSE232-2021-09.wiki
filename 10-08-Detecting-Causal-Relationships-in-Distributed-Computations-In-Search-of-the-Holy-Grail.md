@@ -13,9 +13,7 @@
 In Figure 1 of the paper, events `e_12` and `e_13` are message sends, while `e_21` and `e_22` are message receives. Notice that from the perspective of `P_2`, the messages were received (and possibly delivered) in an opposite order than they were sent. While in class we talked about how to implement FIFO delivery and causal delivery, are there scenarios where we might want to allow messages to be delivered out of order like this?
 
 #### Discussion summary for Q1
-(to be filled in by scribes)
-In a very general sense, any messages that modify information that are independent to other message (for example if one message is modifying X, the other message is not using X), they can be delivered out of order and delivered before the later usage of that information.
-
+In a very general sense, any messages that modify information independent of other messages (for example if one message is modifying X, the other message is not using X) can be delivered out of order, and delivered before the later usage of that information.
 
 A couple of scenarios where order might not matter:
 1. An associative set of operations, like (a + b) + c = a + (b + c). So, if message 'a' is delayed and 'b' and 'c' have arrived, one could compute (b + c) first, instead of waiting for 'a'.
@@ -57,10 +55,10 @@ With your group, brainstorm ways in which you've heard the term "consistency" us
 
 (to be filled in by scribes)
 Couple of ways to define 'consistency':
-1. Causal consistency -- "all processes agree on the order of causally-related operations" [Wikipedia](https://en.wikipedia.org/wiki/Causal_consistency)
+1. Causal consistency -- "all processes agree on the order of causally-related operations" Source: [Wikipedia](https://en.wikipedia.org/wiki/Causal_consistency)
 2. Strong consistency -- "all nodes in a system have the same amount of data."
 3. ?? consistency -- an abstract way of looking at consistency -- a system is consistent if it generates the same output for the same input and algorithm, in a 'reasonably similar' amount of time.
-4. eventual consistency -- "if updates stop arriving, replicas eventually agree"
+4. Eventual (Weak) consistency -- "if updates stop arriving, replicas eventually agree"
 5. Consistency on the previous paper -- mutual exclusion/synchronization
 
 ## Errata
