@@ -2,7 +2,9 @@
 
 ## Paper overview
 
-(to be filled in by scribes)
+This paper talks about the significance of causality in distributed systems, how causality relates to causal history, and how to use vector time to characterize causality.
+In particular, it identifies that we can determine causality by assigning causal history to each event (Definition2.1, Lemma 2.2), and a causal history can be summarized into a vector (Observation 2.3), thus proposes an algorithm to track causality (Definition 2.5).
+In the end, it discusses Lamport time, and how vector clock is consistent with real time but Lamport clock is not.
 
 ## Discussion questions
 
