@@ -15,7 +15,7 @@ In Figure 1 of the paper, events `e_12` and `e_13` are message sends, while `e_2
 #### Discussion summary for Q1
 In a very general sense, any messages that modify information independent of other messages (for example if one message is modifying X, the other message is not using X) can be delivered out of order, and delivered before the later usage of that information.
 
-A couple of scenarios where order might not matter:
+A couple of scenarios where an order might not matter:
 1. An associative set of operations, like (a + b) + c = a + (b + c). So, if message 'a' is delayed and 'b' and 'c' have arrived, one could compute (b + c) first, instead of waiting for 'a'.
 2. A scenario where the client-database interactions have no intersections, i.e. if the client is updating different key-value stores in the database, or the end result is a set (like adding items to a virtual e-shopping cart) - where order does not matter.
 3. A scenario that consists of query-only operations.
@@ -60,6 +60,7 @@ Couple of ways to define 'consistency':
 3. ?? consistency -- an abstract way of looking at consistency -- a system is consistent if it generates the same output for the same input and algorithm, in a 'reasonably similar' amount of time.
 4. Eventual (Weak) consistency -- "if updates stop arriving, replicas eventually agree"
 5. Consistency on the previous paper -- mutual exclusion/synchronization
+6. Consistency in ACID properties denoted by character C -- It talks about consistency of shared data(X) on which multiple threads work on. If these multiple transactions are a) Atomic(A) in nature, b) Isolated in nature, and c) Durable, then that state of X remains consistent.
 
 ## Errata
 
