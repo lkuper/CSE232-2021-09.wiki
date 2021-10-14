@@ -56,11 +56,12 @@ With your group, brainstorm ways in which you've heard the term "consistency" us
 (to be filled in by scribes)
 Couple of ways to define 'consistency':
 1. Causal consistency -- "all processes agree on the order of causally-related operations" Source: [Wikipedia](https://en.wikipedia.org/wiki/Causal_consistency)
-2. Strong consistency -- "when all the replicas have consensus on the data they have. That is, all the replicas have exactly the same data"
-3. ?? consistency -- an abstract way of looking at consistency -- a system is consistent if it generates the same output for the same input and algorithm, in a 'reasonably similar' amount of time.
-4. Eventual (Weak) consistency -- "if updates stop arriving, replicas eventually agree"
+2. Strong consistency -- "when all the replicas have consensus on the data they have. That is, all the replicas have exactly the same data". It is a safe property.
+3. Consistent system -- an abstract way of looking at consistency -- a system is consistent if it generates the same output for the same input and algorithm, in a 'reasonably similar' amount of time.
+4. Eventual (Weak) consistency -- "if updates stop arriving, replicas eventually agree". It is a liveness property.
 5. Consistency on the previous paper -- mutual exclusion/synchronization
 6. Consistency in ACID properties denoted by character C -- It talks about consistency of shared data(X) on which multiple threads work on. If these multiple transactions are a) Atomic(A) in nature, b) Isolated in nature, and c) Durable, then that state of X remains consistent.
+7. Consistent hashing -- A way to partitioning data on multiple nodes with minimal data movements when required.
 
 ## Errata
 
