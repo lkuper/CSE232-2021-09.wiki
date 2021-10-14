@@ -29,9 +29,7 @@ The last paragraph of section 3 states that Lamport time cannot prove events are
 
 #### Discussion summary for Q2
 
-(to be filled in by scribes)
-
-Lamport Clock doesn't provide as much detail on causality as vector clocks, so if causality is a key focus of the system, then vector clock is a worth-taking approach.
+Lamport Clock doesn't provide as much detail on causality as vector clocks, so if causality is a key focus of the system, then vector clock is a worth-taking approach. Also, because Lamport Clock doesn't precisely characterize causality, it could unnecessarily order events that are not causally related, leading to poor performance.
 
 But there are certain scenarios where the overhead of vector clocks is not feasible/not worthwhile, like:
 1. A grow-only data structure that has no deletions -- this may not even need logical clocks.
