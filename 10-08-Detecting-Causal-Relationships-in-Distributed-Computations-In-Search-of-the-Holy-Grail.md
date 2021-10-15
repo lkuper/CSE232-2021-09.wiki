@@ -38,7 +38,7 @@ But there are certain scenarios where the overhead of vector clocks is not feasi
 2. An embedded system, low-memory environment, that is always ON -- one could stick to Lamport Clocks here.
 3. An alternative to vector clocks could be using Lamport clocks as well as some additional info about each process.
 4. Another alternative could be to mix Lamport clocks and Vector clocks, where leaf nodes with low-memory that are far away from the central hub(s) could operate using Lamport clocks, but intermediate and central systems, with beefier memory, could synchronize using vector clocks.
-
+5. If you only need causality when debugging, or don't expect to need causality at runtime, then you can just keep track of who you are receiving a message from and what their Lamport clock is and you can rebuild the Lamport diagram from that information after the fact to determine what the problem is.
 
 
 ### Q3
@@ -62,6 +62,7 @@ Couple of ways to define 'consistency':
 5. Consistency on the previous paper -- mutual exclusion/synchronization
 6. Consistency in ACID properties denoted by character C -- It talks about consistency of shared data(X) on which multiple threads work on. If these multiple transactions are a) Atomic(A) in nature, b) Isolated in nature, and c) Durable, then that state of X remains consistent.
 7. Consistent hashing -- A way to partitioning data on multiple nodes with minimal data movements when required.
+8. Architectural/protocol consistency -- all nodes use the same architecture/protocol
 
 ## Errata
 
