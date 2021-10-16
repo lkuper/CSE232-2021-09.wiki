@@ -18,9 +18,10 @@ In Figure 1 of the paper, events `e_12` and `e_13` are message sends, while `e_2
 In a very general sense, any message that modifies information independent of other messages (for example if one message is modifying X and the other messages are not using X), can be delivered out of order, and delivered before the later usage of that information.
 
 A couple of scenarios where order might not matter:
-1. An associative set of operations, like (a + b) + c = a + (b + c). So, if message 'a' is delayed and 'b' and 'c' have arrived, one could compute (b + c) first, instead of waiting for 'a'.
+1. An associative set of operations, like (a + b) + c = a + (b + c). So, if message 'a' is delayed and 'b' and 'c' have arrived, one could compute (b + c) first, instead of waiting for 'a'. It should still be noted that although (a + b) + c = a + (b + c), the intermediate states between these messages (a, b, and c) arriving, before the end result of a+b+c is received, will still be different, depending on the order in which the messages arrive.
 2. A scenario where the client-database interactions have no intersections, i.e. if the client is updating different key-value stores in the database, or the end result is a set (like adding items to a virtual e-shopping cart) - where order does not matter.
 3. A scenario that consists of query-only operations, i.e, read-only events.
+
 
 
 ### Q2
