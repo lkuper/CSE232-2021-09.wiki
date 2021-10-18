@@ -8,7 +8,9 @@
 
 ### Q1
 
-TBA
+*(Contributed by [@aakash-mishra](https://github.com/aakash-mishra))*
+
+One of the key assumptions in the paper is that both the marker messages and application messages must follow FIFO delivery. What are some possible issues that could arise if this assumption were to be dropped and FIFO delivery is violated?
 
 #### Discussion summary for Q1
 
@@ -16,7 +18,7 @@ TBA
 
 ### Q2
 
-TBA
+In section 3.3 of the paper, Chandy and Lamport say, "The algorithm can be initiated by **one or more** processes, each of which records its state spontaneously, without receiving markers from other processes." (Emphasis mine.)  Consider the example run of the algorithm that we walked through in class last time.  In our example, P1 initiated the algorithm.  Walk through the example and convince yourself that we would still have a consistent snapshot if P2 or P3 also independently decided to initiate the algorithm at around the same time.  Why is it important and useful that more than one process can initiate the algorithm at once?
 
 #### Discussion summary for Q2
 
@@ -24,7 +26,7 @@ TBA
 
 ### Q3
 
-TBA
+This paper proposed the first snapshot algorithm for distributed computations in 1985.  In the years that followed, many other snapshot algorithms were proposed, some of which make use of different assumptions than Chandy and Lamport's.  A [1995 survey paper](https://iopscience.iop.org/article/10.1088/0967-1846/2/4/005/pdf) discusses a variety of snapshot algorithms.  Take a brief look at the survey paper and how it is organized.  Based on the survey paper's organization, how do the authors suggest categorizing snapshot algorithms?
 
 #### Discussion summary for Q3
 
