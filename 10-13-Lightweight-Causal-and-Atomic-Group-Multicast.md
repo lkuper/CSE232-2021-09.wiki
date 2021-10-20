@@ -23,9 +23,8 @@ If there’s some fixed resource, and the knowledge of this resource is spread a
 
 2. CBCAST isn’t enough because we can ‘lose’ messages (red herring). We need consensus between processes. CBCAST can send messages in any order and it can cause processes to not be in consensus.
 
-* Example 1: One seat left on a plane and two people want the seat both communicating to different servers (both says only one seat left)
-Both people buy the seat and one person should get the seat.
-
+* Example 1: One seat left on a plane and two people want the seat while both are communicating to different servers (both say only one seat is left). Both of them end up buying the seat, but only one person should be getting the seat.
+ 
 * Example 2: A similar example is the bank withdrawal example in Databases. Bank deposit and withdrawal. Imagine there is less balance in the bank account. If the withdrawal message is sent before the deposit message, the withdrawal fails. So total ordering is important.
 
 
