@@ -16,7 +16,7 @@ CBCAST ensures causal delivery, while ABCAST ensures totally-ordered delivery *a
 
 1. ‘Concurrent’ operations happening on different processes. Use ABCAST if you’re very interested in the order of events.
 
-* Events are concurrent in terms of partial ordering and we want transactions to be atomic and therefore would need ABCAST
+* Events are concurrent in terms of partial ordering and we want transactions to be atomic and therefore would need ABCAST.
 If there’s some fixed resource, and the knowledge of this resource is spread across multiple processes, then a process cannot decide independently how to allocate the resource without leading to divergent states
 
 * Example: Shopping cart (the total order would matter when adding and deleting the product from the cart). Imagine two people are shopping together and are editing the same shopping cart. Removal and addition of cart values can be inconsistent for the two users if the events are not ordered.
