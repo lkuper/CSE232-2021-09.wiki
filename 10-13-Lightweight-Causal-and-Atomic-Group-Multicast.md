@@ -37,15 +37,16 @@ The ABCAST protocol is an extension of the CBCAST protocol that orders messages 
 #### Discussion summary for Q2
 
 1) Ordering: 
-**CBCAST protocol and Lamport. approaches rely on causal ordering of events.
-**ABCAST protocol relies on total ordering of events.
+    * CBCAST protocol and Lamport. approaches rely on causal ordering of events.
+    * ABCAST protocol relies on total ordering of events.
+
 2) Clocks:
-** ABCAST and CBCAST use vector clocks.
-**Lamport approach uses Lamport Clocks. It is difficult to find order with Lamport clocks.
+    * ABCAST and CBCAST use vector clocks.
+    * Lamport approach uses Lamport Clocks. It is difficult to find order with Lamport clocks.
+
 3)Breaking a Tie:
-**Lamport method suggests choosing a process uniquely to break a tie. This can be done ahead of time as well.
-**ABCAST protocol cannot break ties in arbitrary order. The protocol depends on the token holder in order to break the tie with set orders. 
-(Set-orders: There is a set of ids assigned for each message.)
+    * Lamport method suggests choosing a process uniquely to break a tie. This can be done ahead of time as well.
+    * ABCAST protocol cannot break ties in arbitrary order. The protocol depends on the token holder in order to break the tie with set orders.(Set-orders: There is a set of ids assigned for each message.)
 
 
 ### Q3
