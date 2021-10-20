@@ -12,19 +12,21 @@ In the ISIS toolkit, previous iterations of broadcast protocols used methods tha
 
 CBCAST ensures causal delivery, while ABCAST ensures totally-ordered delivery *and also* causal delivery.  What would be an example of a scenario where we would want to use ABCAST rather than CBCAST?
 
+**Discussion Summary for Q1.**
+
 1. ‘Concurrent’ operations happening on different processes. Use ABCAST if you’re very interested in the order of events.
 
-Events are concurrent in terms of partial ordering and we want transactions to be atomic and therefore would need ABCAST
+* Events are concurrent in terms of partial ordering and we want transactions to be atomic and therefore would need ABCAST
 If there’s some fixed resource, and the knowledge of this resource is spread across multiple processes, then a process cannot decide independently how to allocate the resource without leading to divergent states
 
-Example: Shopping cart (the total order would matter when adding and deleting the product from the cart). Imagine two people are shopping together and are editing the same shopping cart. Removal and addition of cart values can be inconsistent for the two users if the events are not ordered.
+* Example: Shopping cart (the total order would matter when adding and deleting the product from the cart). Imagine two people are shopping together and are editing the same shopping cart. Removal and addition of cart values can be inconsistent for the two users if the events are not ordered.
 
 2. CBCAST isn’t enough because we can ‘lose’ messages (red herring). We need consensus between processes. CBCAST can send messages in any order and it can cause processes to not be in consensus.
 
-Example 1: One seat left on a plane and two people want the seat both communicating to different servers (both says only one seat left)
+* Example 1: One seat left on a plane and two people want the seat both communicating to different servers (both says only one seat left)
 Both people buy the seat and one person should get the seat.
 
-Example 2: A similar example is the bank withdrawal example in Databases. Bank deposit and withdrawal. Imagine there is less balance in the bank account. If the withdrawal message is sent before the deposit message, the withdrawal fails. So total ordering is important.
+* Example 2: A similar example is the bank withdrawal example in Databases. Bank deposit and withdrawal. Imagine there is less balance in the bank account. If the withdrawal message is sent before the deposit message, the withdrawal fails. So total ordering is important.
 
 
 ### Q2
