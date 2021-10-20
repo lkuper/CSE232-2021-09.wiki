@@ -46,7 +46,7 @@ However, as we briefly touched on in class, a small optimization to this protoco
 
 #### Discussion summary for Q3
 
-(to be filled in by scribes)
+CBCAST can be optimized by just incrementing the value of the sender’s index, rather than doing a pointwise incrementation. This will still be valid because the deliverability conditions take care of the consistency.
 
 ## Errata
 
