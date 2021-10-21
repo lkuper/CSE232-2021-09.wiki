@@ -14,7 +14,7 @@ One of the key assumptions in the paper is that both the marker messages and app
 
 #### Discussion summary for Q1
 
-(to be filled in by scribes)
+If a process were to send a normal message and then a marker message to another process, and the marker marker arrived first, the second process would mark the incoming channel as empty before it received the message. In this case the snapshot would be inaccurate, because the first process would have recorded the message, and the second would not have.
 
 ### Q2
 
