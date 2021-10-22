@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-(to be filled in by scribes)
+In the ISIS toolkit, previous iterations of broadcast protocols used methods that did not scale beyond a certain number of nodes and limited performance. In this paper, a new protocol for causal broadcast is described that provides much better scalability and allows for more asynchronous behavior (thereby increasing performance), and does not need any form of stable storage. By using vector time to keep track of causal history within a process group, the new CBCAST protocol is able to maintain causality, and ABCAST can be implemented while respecting the causal order of all other multicast operations. Beyond just using vector time, the paper proves several results related to fault tolerance and message stability when process group membership changes for any reason. Specifically, every process maintains a view of the current state of its group, and when group membership changes processes use a special flush operation to ensure new multicasts cannot be sent until the process is up to date on messages sent in prior views. Several versions of this flush protocol are presented, and a protocol that sends a linear number of messages (instead of an exponential number) is given as an optimization.
 
 ## Discussion questions
 
@@ -12,9 +12,21 @@
 
 CBCAST ensures causal delivery, while ABCAST ensures totally-ordered delivery *and also* causal delivery.  What would be an example of a scenario where we would want to use ABCAST rather than CBCAST?
 
-#### Discussion summary for Q1
+**Discussion Summary for Q1.**
 
-(to be filled in by scribes)
+1. ‘Concurrent’ operations happening on different processes. Use ABCAST if you’re very interested in the order of events.
+
+* Events are concurrent in terms of partial ordering and we want transactions to be atomic and therefore would need ABCAST.
+If there’s some fixed resource, and the knowledge of this resource is spread across multiple processes, then a process cannot decide independently how to allocate the resource without leading to divergent states
+
+* Example: Shopping cart (the total order would matter when adding and deleting the product from the cart). Imagine two people are shopping together and are editing the same shopping cart. Removal and addition of cart values can be inconsistent for the two users if the events are not ordered.
+
+2. CBCAST isn’t enough because we can ‘lose’ messages (red herring). We need consensus between processes. CBCAST can send messages in any order and it can cause processes to not be in consensus.
+
+* Example 1: One seat left on a plane and two people want the seat while both are communicating to different servers (both say only one seat is left). Both of them end up buying the seat, but only one person should be getting the seat.
+ 
+* Example 2: A similar example is the bank withdrawal example in Databases. Bank deposit and withdrawal. Imagine there is less balance in the bank account. If the withdrawal message is sent before the deposit message, the withdrawal fails. So total ordering is important.
+
 
 ### Q2
 
@@ -24,7 +36,18 @@ The ABCAST protocol is an extension of the CBCAST protocol that orders messages 
 
 #### Discussion summary for Q2
 
-(to be filled in by scribes)
+#### Comparison between ABCAST and Lamport Clock:
+1) **Clocks**:
+    * ABCAST and CBCAST use vector clocks.
+    * Lamport approach uses Lamport Clocks. It is difficult to find order with Lamport clocks.
+
+2) **Breaking a Tie**:
+    * Lamport method suggests choosing a process uniquely to break a tie. This can be done ahead of time as well.
+    * ABCAST protocol cannot break ties in arbitrary order. The protocol depends on the token holder in order to break the tie with set orders.(Set-orders: There is a set of ids assigned for each message.)
+
+3) **Ordering**:
+    * ABCAST (Atomic Broadcast or Totally ordered broadcast) and Lamport's clock can follow total ordering.
+
 
 ### Q3
 
@@ -34,7 +57,7 @@ However, as we briefly touched on in class, a small optimization to this protoco
 
 #### Discussion summary for Q3
 
-(to be filled in by scribes)
+CBCAST can be optimized by just incrementing the value of the sender’s index, rather than doing a pointwise incrementation. This will still be valid because the deliverability conditions take care of the consistency.
 
 ## Errata
 
