@@ -1,4 +1,4 @@
-# Discussion for: Bowen Alpern and Fred B. Schneider, "Defining Liveness" (_Information Processing Letters_, 1985)
+__# Discussion for: Bowen Alpern and Fred B. Schneider, "Defining Liveness" (_Information Processing Letters_, 1985)
 
 ## Paper overview
 
@@ -11,8 +11,8 @@
 Rewrite the abstract of the paper to get rid of the passive voice! :)
 
 #### Discussion summary for Q0
+We propose formal definition for liveness properties. We argue that this definition captures the intuition that liveness properties stipulate that 'something good' eventually happens during execution. We give topological characterization of safety and liveness. We show every property to be the intersection of a safety property and a liveness property. 
 
-(to be filled in by scribes)
 
 ### Q1
 
