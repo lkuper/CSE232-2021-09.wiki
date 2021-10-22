@@ -6,17 +6,31 @@
 
 ## Discussion questions
 
-### Q1
+### Q0 (warm-up question)
 
-TBA
+Rewrite the abstract of the paper to get rid of the passive voice! :)
 
-#### Discussion summary for Q1
+#### Discussion summary for Q0
 
 (to be filled in by scribes)
 
+### Q1
+
+*(Contributed by [@nliittsc](https://github.com/nliittsc))*
+
+The definitions of safety and liveness properties in section 2 are given in first-order logic. Can you translate the logical statements into their English equivalents?  For example, the definition of safety might begin:
+
+"P is a safety property if and only if, for all infinite executions sigma, sigma not satisfying P implies that..."
+
+What is the benefit of writing down these properties in pure first-order logic, rather than as a definition stated in English (like you would find in a math textbook)?
+
 ### Q2
 
-TBA
+Let F be the set of executions that observe FIFO delivery.  F is a safety property, as we've discussed before in class.  Theorem 1 says that every property is also the intersection of a safety property and a liveness property.  What safety and liveness properties is F the intersection of?
+
+Hint 1: If you're stuck, look at the first part of the proof of theorem 1 (the part before "It remains to show that L is dense" -- you don't need to know any topology to answer this!).  What is L?  Remember that in set theory, negation is complement.
+
+Hint 2: Keep in mind the last sentence of section 4.
 
 #### Discussion summary for Q2
 
@@ -24,7 +38,11 @@ TBA
 
 ### Q3
 
-TBA
+A couple of weeks ago, we read Lamport's "Time, Clocks, and the Ordering of Events in a Distributed System", which specifies the following three properties that should hold for a program that solves the distributed mutual exclusion problem:
+
+> (I) A process which has been granted the resource must release it before it can be granted to another process. (II) Different requests for the resource must be granted in the order in which they are made. (III) If every process which is granted the resource eventually releases it, then every request is eventually granted.
+
+For each of these properties, is it a safety property, a liveness property, or a combination of the two?  Explain your group's reasoning.
 
 #### Discussion summary for Q3
 
