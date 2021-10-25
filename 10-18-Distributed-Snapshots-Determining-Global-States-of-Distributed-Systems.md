@@ -39,7 +39,15 @@ One of the key assumptions in the paper is that both the marker messages and app
 
 #### Discussion summary for Q1
 
-If a process were to send a normal message and then a marker message to another process, and the marker marker arrived first, the second process would mark the incoming channel as empty before it received the message. In this case the snapshot would be inaccurate, because the first process would have recorded the message, and the second would not have.
+If FIFO delivery is violated the integrity of the global snapshot is significantly compromised. The results are either information loss or inconsistent snapshots.
+
+In the case of information loss consider the following scenario.
+If a process were to send a normal message and then a marker message to another process, and the marker marker arrived first, the second process would mark the incoming channel as empty before it received the message. In this case the snapshot would be inaccurate, because the first process would have recorded the message, and the second would not have. While not by definition an inconsistent snapshot, this scenarios results in a channel state recording being inaccurate and losing information of the workload.
+
+In the case of inconsistent snapshot consider the following scenario.
+If a marker message is sent before a normal message but is delivered after the normal message is delivered. This is a quite significant issue. As it results in a properly inconsistent snapshot, as the sending of the normal message would not be recorded in a process state but the delivery of the message would be recorded in the channel state.
+
+Both of these scenarios significantly impact the integrity of the global snapshot algorithm.
 
 ### Q2
 
@@ -57,15 +65,30 @@ This paper proposed the first snapshot algorithm for distributed computations in
 
 The authors suggest categorizing the algorithms based on the properties of their communication channels.
 
+The categories are;
+FIFO delivery algorithms
+Non- FIFO delivery algorithms
+Causal delivery Algorithms
+
+FIFO delivery algorithms are the category for which the Chandy-Lamport algorithm belongs to. By relying on FIFO a significant level of complexity can be avoided in the algorithm. A relevant property of these type of algorithms is that it permits the snapshot to be recorded without ever interrupting computation, while avoiding exemption causality. An interesting example of FIFO delivery algorithms is the Spezialetti-Kearns method, as it includes the full steps to compile the individual process states into a global state.
+
+Non-FIFO delivery algorithms lose quite a bit of simplicity and performance, as the only techniques to accurately record a global state are that of message inhibition and that of piggybacking message control information. Message inhibition involves delaying the execution of a process or the sending of a message to maintain order. While piggybacking message control information involves distinguishing messages sent before and after a marker message by adding extra metadata to messages.
+
+Causal delivery algorithms are considered simpler than the other two as they provide built in message synchronization and control. This lets the algorithm avoid the use of marker messages for example. 
+
+Within these categories there are a variety of different algorithms. Some use central processes to handle state recording, others optimize on the performance of the Chandy-Lamport Algorithm. If there is a conclusion to be drawn is that the most ideal distributed snapshot algorithm deeply depends on the type of system it is being implemented on. 
+
 
 ## Errata
 
 Running list of typos / issues found in the paper:
 
-  * (to be filled in by scribes, if any)
+  * None found
   
 ## Other
 
 Any interesting points or questions from the group discussion that didn't fit above:
 
-  * (to be filled in by scribes, if any)
+  * An interesting note made by Chandy-Lamport is that of how, once all the process states and channels states are recorded, can the states can be recompiled into a truly global state recording. They consider this a trivial algorithm and suggest the solution of distributing each individual process state and channel state to every other process in the system. This would result on all processes having a global view of the system state. They do not implement this however. 
+
+
