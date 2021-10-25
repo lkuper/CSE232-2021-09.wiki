@@ -6,9 +6,11 @@ Chandy and Lamport propose an algorithm to record the global state of a distribu
 
 The motivation established to do this is that of recording a stable property of a system. A stable property is defined as a property that once established to be true will hold for the rest of the computation. Examples of stables properties are given as; "computation has terminated", "the system has deadlocked", and "all tokens from a token ring have disappeared". 
 
-Of course this is not the only motivation for recording the global state of a distributed system. Commonly established motivations are that off check pointing and failure recovery. As with the recording of a global state it is possible to recover(by rolling back) to a previous state of execution.
+Of course this is not the only motivation for recording the global state of a distributed system. Commonly established motivations are that of creating checkpoints and for failure recovery. As with the recording of a global state, it is possible to recover(by rolling back) to a previous state of execution.
 
 For the snapshot algorithm to work, Chandy and Lamport propose a series of abstractions as their model of a distributed system. The most relevant for the algorithms execution is the abstraction of a channel. A channel is the "route" of communications processes use to communicate with one another. The state of a channel is defined as the sequence of messages sent through the channel. The abstraction of marker messages is also used in the algorithm, as these messages define the bounds of when process states and channel states are recorded.
+
+A significant point to be noted about the algorithm is how it doesn't rely on a consensus to be built for it to run. Each processes can act independent of each other and without having to notify any others of its current state. This is a significant departure from other algorithms that rely on a centralized manager.
 
 The details of the algorithm itself are left as an exercise to the reader. Although a summarized version is included.
 
@@ -16,10 +18,11 @@ The details of the algorithm itself are left as an exercise to the reader. Altho
   - records its own state
   - sends a marker message out on all its out going channels
   - start recording the messages it receives on all its incoming channels
+
 - When process Pi receives a marker on channel Cki: 
-  - IF its the first marker message Pi has seen:
+  - If it's the first marker message Pi has seen:
     - Pi records its state 
-    - Pi marks Cki as empty
+    - Pi marks the channel Cki as empty
     - Pi sends out markers on all its out going channels
     - Pi will start recording on all its incoming channels, except Cki
   - IF Pi has already seen a marker:
