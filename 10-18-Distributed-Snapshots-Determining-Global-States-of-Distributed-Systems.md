@@ -22,7 +22,7 @@ In section 3.3 of the paper, Chandy and Lamport say, "The algorithm can be initi
 
 #### Discussion summary for Q2
 
-(to be filled in by scribes)
+The decentralized nature of the algorithm is very valuable. By using channel state recording and FIFO there is no information loss that usually results from distributed failure. In our discussion, it was pointed out that decentralization permits us to avoid consensus methods and leadership among processes, both techniques that are vulnerable to partial failure.
 
 ### Q3
 
