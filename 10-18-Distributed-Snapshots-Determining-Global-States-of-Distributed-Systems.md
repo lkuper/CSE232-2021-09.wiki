@@ -2,7 +2,32 @@
 
 ## Paper overview
 
-(to be filled in by scribes)
+Chandy and Lamport propose an algorithm to record the global state of a distributed system. They achieve this by decentralizing and relegating the recording of local states and channel states to each individual process. Once the system has recorded each local state, a global state of the whole system can be built.
+
+The motivation established to do this is that of recording a stable property of a system. A stable property is defined as a property that once established to be true will hold for the rest of the computation. Examples of stables properties are given as; "computation has terminated", "the system has deadlocked", and "all tokens from a token ring have disappeared". 
+
+Of course this is not the only motivation for recording the global state of a distributed system. Commonly established motivations are that off check pointing and failure recovery. As with the recording of a global state it is possible to recover(by rolling back) to a previous state of execution.
+
+For the snapshot algorithm to work, Chandy and Lamport propose a series of abstractions as their model of a distributed system. The most relevant for the algorithms execution is the abstraction of a channel. A channel is the "route" of communications processes use to communicate with one another. The state of a channel is defined as the sequence of messages sent through the channel. The abstraction of marker messages is also used in the algorithm, as these messages define the bounds of when process states and channel states are recorded.
+
+The details of the algorithm itself are left as an exercise to the reader. Although a summarized version is included.
+
+- The initiator process:
+  - records its own state
+  - sends a marker message out on all its out going channels
+  - start recording the messages it receives on all its incoming channels
+- When process Pi receives a marker on channel Cki: 
+  - IF its the first marker message Pi has seen:
+    - Pi records its state 
+    - Pi marks Cki as empty
+    - Pi sends out markers on all its out going channels
+    - Pi will start recording on all its incoming channels, except Cki
+  - IF Pi has already seen a marker:
+    - Pi stops recording on Cki, and sets Cki's state to the sequence of messages received.
+
+
+The authors go into significant detail on how the distributed snapshot algorithm resolves their set motivation of determining a stable property in a distributed system. The final section of the paper contains a full solution to the "stability detection" problem.
+
 
 ## Discussion questions
 
