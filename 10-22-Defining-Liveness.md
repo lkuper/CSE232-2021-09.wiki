@@ -11,7 +11,7 @@ __# Discussion for: Bowen Alpern and Fred B. Schneider, "Defining Liveness" (_In
 Rewrite the abstract of the paper to get rid of the passive voice! :)
 
 #### Discussion summary for Q0
-We propose formal definition for liveness properties. We argue that this definition captures the intuition that liveness properties stipulate that 'something good' eventually happens during execution. We give topological characterization of safety and liveness. We show every property to be the intersection of a safety property and a liveness property. 
+We propose a formal definition for liveness properties. We argue that this definition captures the intuition that liveness properties stipulate that 'something good' eventually happens during execution. We give topological characterization of safety and liveness. We show every property to be the intersection of a safety property and a liveness property. 
 
 
 ### Q1
@@ -23,6 +23,12 @@ The definitions of safety and liveness properties in section 2 are given in firs
 "P is a safety property if and only if, for all infinite executions sigma, sigma not satisfying P implies that..."
 
 What is the benefit of writing down these properties in pure first-order logic, rather than as a definition stated in English (like you would find in a math textbook)?
+
+
+Safety definition: (To be filled)
+
+Benefits: (suggested)
+The benefit is, first of all, making it easier for writing proofs. Also, if stated in English, it could be a bit ambiguous, whereas, in first-order logic, the definition or intended meaning is more concrete. Another key benefit is that this could be encoded for software. SMT solvers to check the correctness of both logic and syntax.
 
 ### Q2
 
@@ -48,6 +54,10 @@ For each of these properties, is it a safety property, a liveness property, or a
 
 (to be filled in by scribes)
 
+(Suggested)
+Property I: Safety. "Something bad will not happen"
+Property II: Safety. This statement sounds like a FIFO delivery.
+Property III: Liveness. A key implication is the word use of "eventually", which matches with the definition of Liveness.
 
 ## Errata
 
