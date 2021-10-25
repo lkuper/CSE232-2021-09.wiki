@@ -30,7 +30,7 @@ This paper proposed the first snapshot algorithm for distributed computations in
 
 #### Discussion summary for Q3
 
-(to be filled in by scribes)
+The authors suggest categorizing the algorithms based on the properties of their communication channels.
 
 
 ## Errata
