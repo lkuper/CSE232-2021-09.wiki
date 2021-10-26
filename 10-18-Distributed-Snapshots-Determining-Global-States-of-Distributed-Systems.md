@@ -94,4 +94,4 @@ Running list of typos / issues found in the paper:
 Any interesting points or questions from the group discussion that didn't fit above:
 
   * An interesting note made by Chandy-Lamport is that of how, once all the process states and channels states are recorded, can the states can be recompiled into a truly global state recording. They consider this a trivial algorithm and suggest the solution of distributing each individual process state and channel state to every other process in the system. This would result on all processes having a global view of the system state. They do not implement this however. 
-  * Another important discussion point was around the other algorithms in the survey paper which described different types such as non-FIFO and causal delivery algorithms and how none of them can be said to be unequivocally better than the Chandy-Lamport algorithm
+  * Another important discussion point was around the other algorithms in the survey paper highlighting different types of delivery algorithms, such as non-FIFO and causal delivery, and how none of them can be claimed to be unequivocally better than the Chandy-Lamport algorithm
