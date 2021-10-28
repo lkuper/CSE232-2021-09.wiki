@@ -2,7 +2,7 @@ __# Discussion for: Bowen Alpern and Fred B. Schneider, "Defining Liveness" (_In
 
 ## Paper overview
 
-(to be filled in by scribes)
+The paper provides definitions of the safety property and examples (such as mutual exclusion, deadlock detection, first-come-first-serve, and partial correctness) to support the idea. Later, it gives a formal definition of various liveness properties and provides related examples (such as starvation freedom, termination, and guaranteed service). In addition, the reading also differentiates between liveness, uniform liveness, and absolute liveness and describes how liveness property is a subset of uniform and absolute liveness properties. Finally, the reading demonstrates how “every property is the intersection of a safety property and a liveness property.”
 
 ## Discussion questions
 
