@@ -1,8 +1,8 @@
-__# Discussion for: Bowen Alpern and Fred B. Schneider, "Defining Liveness" (_Information Processing Letters_, 1985)
+# Discussion for: Bowen Alpern and Fred B. Schneider, "Defining Liveness" (_Information Processing Letters_, 1985)
 
 ## Paper overview
 
-(to be filled in by scribes)
+The paper provides definitions of the safety property and examples (such as mutual exclusion, deadlock detection, first-come-first-serve, and partial correctness) to support the idea. Later, it gives a formal definition of various liveness properties and provides related examples (such as starvation freedom, termination, and guaranteed service). In addition, the reading also differentiates between liveness, uniform liveness, and absolute liveness and describes how liveness property is a subset of uniform and absolute liveness properties. Finally, the reading demonstrates how “every property is the intersection of a safety property and a liveness property.”
 
 ## Discussion questions
 
@@ -11,8 +11,8 @@ __# Discussion for: Bowen Alpern and Fred B. Schneider, "Defining Liveness" (_In
 Rewrite the abstract of the paper to get rid of the passive voice! :)
 
 #### Discussion summary for Q0
-We propose a formal definition for liveness properties. We argue that this definition captures the intuition that liveness properties stipulate that 'something good' eventually happens during execution. We give topological characterization of safety and liveness. We show every property to be the intersection of a safety property and a liveness property. 
 
+We propose a formal definition for liveness properties. We argue that this definition captures the intuition that liveness properties stipulate that “something good” eventually happens during execution. We provide a topological characterization of safety and liveness. We show that every property is to be the intersection of a safety property and a liveness property.
 
 ### Q1
 
@@ -24,11 +24,20 @@ The definitions of safety and liveness properties in section 2 are given in firs
 
 What is the benefit of writing down these properties in pure first-order logic, rather than as a definition stated in English (like you would find in a math textbook)?
 
+#### Discussion summary for Q1
 
-Safety definition: (To be filled)
+**Safety**: An infinite execution does not follow safety if there exists an unsafe finite prefix of it that cannot be made safe by any infinite continuation.
 
-Benefits: (suggested)
-The benefit is, first of all, making it easier for writing proofs. Also, if stated in English, it could be a bit ambiguous, whereas, in first-order logic, the definition or intended meaning is more concrete. Another key benefit is that this could be encoded for software. SMT solvers to check the correctness of both logic and syntax.
+> The version collaboratively created in class: Given some execution `\sigma`, if `\sigma` does not exhibit a property `P`, then there exists some state `\sigma_{i}` such that no matter which sequence of infinite states `\beta` is following `\sigma_{i}`, `\sigma_{i}\beta` does not exhibit `P`.
+
+**Liveness**: For all finite partial executions, there is an infinite continuation of the execution that when appended, satisfies the Liveness property.
+
+> The version collaboratively created in class: `P` is a liveness property, if and only if, for all partial executions `\alpha`, there exists an execution `\beta` where `\alpha\beta` satisfies `P`.
+
+**Benefits of using first-order logic:**
+* Easier to follow and prove what is being stated.
+* No information is lost and there is less scope for ambiguity; everything is more concrete. On the other hand, in English, you get interpretations, which can include morals, etc.; like the words “good” and “bad” that we use when defining liveness and safety.
+* Can be encoded and used as input to software, e.g., SMT solvers that can check the correctness of both logic and syntax.
 
 ### Q2
 
@@ -40,7 +49,10 @@ Hint 2: Keep in mind the last sentence of section 4.
 
 #### Discussion summary for Q2
 
-(to be filled in by scribes)
+**Liveness**: The execution will continue, or in other words, any execution in `S^{\omega}`
+**Safety**: FIFO itself: messages are to be delivered in the order they are sent.
+
+> A note from class: properties are sets themselves; they aren’t in the intersection, they are the intersection.
 
 ### Q3
 
@@ -52,21 +64,18 @@ For each of these properties, is it a safety property, a liveness property, or a
 
 #### Discussion summary for Q3
 
-(to be filled in by scribes)
-
-(Suggested)
-Property I: Safety. "Something bad will not happen"
-Property II: Safety. This statement sounds like a FIFO delivery.
-Property III: Liveness. A key implication is the word use of "eventually", which matches with the definition of Liveness.
+- Property I: **Safety**; There is an identifiable point where a violation could happen. Once it’s violated, it cannot be unviolated. It’s stopping a bad thing, i.e., something being allocated to two or more processes at once.
+- Property II: **Safety**; It doesn’t say that they should be granted; it’s basically FIFO.
+- Property III: **Liveness**; It says “eventually”!
 
 ## Errata
 
 Running list of typos / issues found in the paper:
 
-  * (to be filled in by scribes, if any)
+N/A
   
 ## Other
 
 Any interesting points or questions from the group discussion that didn't fit above:
 
-  * (to be filled in by scribes, if any)
+N/A
