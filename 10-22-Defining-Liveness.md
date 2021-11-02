@@ -12,7 +12,7 @@ Rewrite the abstract of the paper to get rid of the passive voice! :)
 
 #### Discussion summary for Q0
 
-We propose a formal definition for liveness properties. We argue that this definition captures the intuition that liveness properties stipulate that “something good” eventually happens during execution. We provide a topological characterization of safety and liveness. We show that every property is t the intersection of a safety property and a liveness property.
+We propose a formal definition for liveness properties. We argue that this definition captures the intuition that liveness properties stipulate that “something good” eventually happens during execution. We provide a topological characterization of safety and liveness. We show that every property is the intersection of a safety property and a liveness property.
 
 ### Q1
 
