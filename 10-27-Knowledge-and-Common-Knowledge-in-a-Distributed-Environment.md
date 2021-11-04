@@ -14,7 +14,9 @@ Can you think of another situation (in distributed systems or in real life) wher
 
 #### Discussion summary for Q1
 
-(to be filled in by scribes)
+In the class discussion, it was agreed that the father's announcement "At least one of you has mud on your head" serves as "common knowledge" for the system. That means, because of the announcement, every child now knows that every other child also knows that there is at least one child with a muddy head. As it turns out, the announcement serves as a crucial piece of information which is "new and useful" to the children. Using this, the children who actually have mud on their head are correctly able to answer "yes" on the k'th time the father asks "Can any of you prove you have mud on your head?".
+
+A similar real life situation was discussed in class where the host of a party first sends a private message inviting every guest to the party and then sends a group broadcast with the same invitation. The group broadcast is analogous to the father's announcement because now every invitee, in addition to knowing that they are invited, also knows that everyone in the group know that everyone knows that everyone knows....k times..that everyone is invited! (k being the number of group members)
 
 ### Q2
 
