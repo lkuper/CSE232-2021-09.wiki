@@ -27,7 +27,7 @@ Suppose you have a distributed system where process P1 is stuck waiting for a me
 #### Discussion summary for Q2
 
 DG - We say that knowledge K is distributed in G if someone who knew everything that each member
-of the Group knows would know K. In this case, each process knows itself is waiting on another process for a message. So if we combine the knowledge of every process, we would comprehend the knowledge K that the system is in deadlock. 
+of the Group knows would know K. In this case, each process knows that it itself is waiting on another process for a message. So if we combine the knowledge of every process, we would comprehend the knowledge K that the system is in deadlock. 
 
 SG - When someone in the group G knows knowledge k of the overall state. In this case, P4 knows of the state of the P1, P2, and P3, which is in deadlock.
 
