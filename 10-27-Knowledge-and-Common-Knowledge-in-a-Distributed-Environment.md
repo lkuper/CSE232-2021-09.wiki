@@ -26,7 +26,14 @@ Suppose you have a distributed system where process P1 is stuck waiting for a me
 
 #### Discussion summary for Q2
 
-(to be filled in by scribes)
+DG - each process knows of its own information. In this case, each process knows itself is waiting on another process for a message.
+
+SG - someone has knowledge of the overall state. In this case, P4 knows of the state of the P1, P2, and P3, which is in deadlock.
+
+EG - everyone learns the knowledge shared by someone. In this case, all the processes learn of the knowledge shared by P4, but each process doesn’t know if the other processes have the same state of knowledge
+
+Common Knowledge - when everyone knows that everyone knows that everyone knows...that every process knows that the other processes also know about the deadlock. In this case, P4 would have to successfully deliver this information until everyone knows that everyone knows that everyone knows…. However, we can’t achieve common knowledge in practice.
+
 
 ### Q3
 
@@ -34,16 +41,30 @@ Halpern and Moses write, "Knowledge is just the dual of possibility".  What does
 
 #### Discussion summary for Q3
 
-(to be filled in by scribes)
+Dual of 2 properties mean that one property can be expressed in terms of the other property. In the paper, it means that knowledge can be expressed in terms of possibility and vice-versa. 
+
+For example, ‘for all’ (∀) and ‘there exists’ (∃) are dual 
+
+∀x : P(X) = true → ∄x : P(X) = false
+∃x : P(X) = true → !∀x : makes P(X) = false
+
+In terms of knowledge and possibility: (! = not/negation)
+Knowledge: Always (x) -- x is always true
+Possibility: Sometimes (x) -- x is sometimes true
+Always (x) = !Sometimes (!x)
+Sometimes (x) = !Always (!x)
+
+In other words, if P(x) always holds (knowledge) then it’s equivalent to saying that it isn’t possible that there’s an x that makes P(x) not hold (possibility). If there’s a possible x where P(x) holds (possibility), then it’s equivalent to saying that P(x) is not always false (knowledge). This is what they mean by "Knowledge is just the dual of possibility."
+
 
 ## Errata
 
 Running list of typos / issues found in the paper:
 
-  * (to be filled in by scribes, if any)
+  * N/A
   
 ## Other
 
 Any interesting points or questions from the group discussion that didn't fit above:
 
-  * (to be filled in by scribes, if any)
+  * N/A
