@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-(to be filled in by scribes)
+The paper emphasises the importance of Knowledge in distributed systems and introduces a hierarchical model of knowledge states. By means of the Muddy Children puzzle, the concept of Common Knowledge is presented. Then, various knowledge states like distributed, "someone in group knows", "everyone in group knows", Ek-knowledge and common knowledge are discussed. It is shown that these states of knowledge form a hierarchy where common knowledge can be thought of as the strongest form of knowledge and distributed as the weakest. Finally, the famous Coordinated Attack problem is put forward to demonstrate how in a lossy communication channel, it is impossible to agree on things (ie., achieve consensus) by exchanging messages.
 
 ## Discussion questions
 
