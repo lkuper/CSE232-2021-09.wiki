@@ -14,7 +14,7 @@ Can you think of another situation (in distributed systems or in real life) wher
 
 #### Discussion summary for Q1
 
-In the class discussion, it was agreed that the father's announcement "At least one of you has mud on your head" serves as "common knowledge" for the system. That means, because of the announcement, every child now knows that every other child also knows that there is at least one child with a muddy head. As it turns out, the announcement serves as a crucial piece of information which is "new and useful" to the children. Using this, the children who actually have mud on their head are correctly able to answer "yes" on the k'th time the father asks "Can any of you prove you have mud on your head?".
+In the class discussion, it was agreed that the father's announcement "At least one of you has mud on your head" serves to elevates the state of knowledge to "common knowledge" for the system. That means, because of the announcement, every child now knows that every other child also knows that there is at least one child with a muddy head. As it turns out, the announcement serves as a crucial piece of information which is "new and useful" to the children. Using this, the children who actually have mud on their head are correctly able to answer "yes" on the k'th time the father asks "Can any of you prove you have mud on your head?".
 
 A similar real life situation was discussed in class where the host of a party first sends a private message inviting every guest to the party and then sends a group broadcast with the same invitation. The group broadcast is analogous to the father's announcement because now every invitee, in addition to knowing that they are invited, also knows that everyone in the group know that everyone knows that everyone knows....k times..that everyone is invited! (k being the number of group members)
 
@@ -26,11 +26,12 @@ Suppose you have a distributed system where process P1 is stuck waiting for a me
 
 #### Discussion summary for Q2
 
-DG - each process knows of its own information. In this case, each process knows itself is waiting on another process for a message.
+DG - We say that knowledge K is distributed in G if someone who knew everything that each member
+of the Group knows would know K. In this case, each process knows itself is waiting on another process for a message. So if we combine the knowledge of every process, we would comprehend the knowledge K that the system is in deadlock. 
 
-SG - someone has knowledge of the overall state. In this case, P4 knows of the state of the P1, P2, and P3, which is in deadlock.
+SG - When someone in the group G knows knowledge k of the overall state. In this case, P4 knows of the state of the P1, P2, and P3, which is in deadlock.
 
-EG - everyone learns the knowledge shared by someone. In this case, all the processes learn of the knowledge shared by P4, but each process doesn’t know if the other processes have the same state of knowledge
+EG - When all the members of group G know knowledge K of the overall state. In this case, all the processes learn of the knowledge K because it was shared by process P4, but each process doesn’t know if the other processes have the same state of knowledge
 
 Common Knowledge - when everyone knows that everyone knows that everyone knows...that every process knows that the other processes also know about the deadlock. In this case, P4 would have to successfully deliver this information until everyone knows that everyone knows that everyone knows…. However, we can’t achieve common knowledge in practice.
 
