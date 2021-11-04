@@ -44,16 +44,16 @@ Halpern and Moses write, "Knowledge is just the dual of possibility".  What does
 Dual of 2 properties mean that one property can be expressed in terms of the other property. In the paper, it means that knowledge can be expressed in terms of possibility and vice-versa. 
 
 For example, ‘for all’ (∀) and ‘there exists’ (∃) are dual 
-
-∀x : P(X) = true → ∄x : P(X) = false
-∃x : P(X) = true → !∀x : makes P(X) = false
-
-In terms of knowledge and possibility: (! = not/negation)
-Knowledge: Always (x) -- x is always true
-Possibility: Sometimes (x) -- x is sometimes true
-Always (x) = !Sometimes (!x)
-Sometimes (x) = !Always (!x)
-
+  
+∀x : P(X) = true → ∄x : P(X) = false  
+∃x : P(X) = true → !∀x : makes P(X) = false  
+  
+In terms of knowledge and possibility: (! = not/negation)   
+Knowledge: Always (x) -- x is always true  
+Possibility: Sometimes (x) -- x is sometimes true  
+Always (x) = !Sometimes (!x)  
+Sometimes (x) = !Always (!x)  
+  
 In other words, if P(x) always holds (knowledge) then it’s equivalent to saying that it isn’t possible that there’s an x that makes P(x) not hold (possibility). If there’s a possible x where P(x) holds (possibility), then it’s equivalent to saying that P(x) is not always false (knowledge). This is what they mean by "Knowledge is just the dual of possibility."
 
 
