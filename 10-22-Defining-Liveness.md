@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-The paper provides definitions of the safety property and examples (such as mutual exclusion, deadlock detection, first-come-first-serve, and partial correctness) to support the idea. Later, it gives a formal definition of various liveness properties and provides related examples (such as starvation freedom, termination, and guaranteed service). In addition, the reading also differentiates between liveness, uniform liveness, and absolute liveness and describes how liveness property is a subset of uniform and absolute liveness properties. Finally, the reading demonstrates how “every property is the intersection of a safety property and a liveness property.”
+The paper provides a definition for safety properties and examples (such as mutual exclusion, deadlock detection, first-come-first-serve, and partial correctness) to support the idea. Later, it gives a formal definition for liveness properties and provides related examples (such as starvation freedom, termination, and guaranteed service). In addition, the reading also differentiates between liveness, uniform liveness, and absolute liveness and describes how liveness property is a subset of uniform and absolute liveness properties. Finally, the reading demonstrates how “every property P is the intersection of a safety property and a liveness property.”
 
 ## Discussion questions
 
@@ -12,7 +12,7 @@ Rewrite the abstract of the paper to get rid of the passive voice! :)
 
 #### Discussion summary for Q0
 
-We propose a formal definition for liveness properties. We argue that this definition captures the intuition that liveness properties stipulate that “something good” eventually happens during execution. We provide a topological characterization of safety and liveness. We show that every property is to be the intersection of a safety property and a liveness property.
+We propose a formal definition for liveness properties. We argue that this definition captures the intuition that liveness properties stipulate that “something good” eventually happens during execution. We provide a topological characterization of safety and liveness. We show that every property is the intersection of a safety property and a liveness property.
 
 ### Q1
 
@@ -28,7 +28,7 @@ What is the benefit of writing down these properties in pure first-order logic, 
 
 **Safety**: An infinite execution does not follow safety if there exists an unsafe finite prefix of it that cannot be made safe by any infinite continuation.
 
-> The version collaboratively created in class: Given some execution `\sigma`, if `\sigma` does not exhibit a property `P`, then there exists some state `\sigma_{i}` such that no matter which sequence of infinite states `\beta` is following `\sigma_{i}`, `\sigma_{i}\beta` does not exhibit `P`.
+> The version collaboratively created in class: `P` is a safety property, if and only if, given some execution `\sigma`, if `\sigma` does not exhibit a property `P`, then there exists some state `\sigma_{i}` such that no matter which sequence of infinite states `\beta` is following `\sigma_{i}`, `\sigma_{i}\beta` does not exhibit `P`.
 
 **Liveness**: For all finite partial executions, there is an infinite continuation of the execution that when appended, satisfies the Liveness property.
 
