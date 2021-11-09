@@ -2,17 +2,17 @@
 
 ## Paper overview
 
-The paper aims to establish definitions of fault and fault tolerance in
-distributed systems, specifically in the asynchronous model. It models a
-distributed as a state machine that transitions between local states
-through guarded commands, describing a fault as a possible, but unwanted
-transition. It presents four forms of fault tolerance: masking,
-non-masking, fail-safe, and not fault tolerance. Masking fault tolerance
-means that the liveness and safety properties of a system are guaranteed
-in the event of a fault. Non-masking fault-tolerance guarantees liveness
-but not safety. Fail-safe taul-tolerance guarantees safety but not
-liveness. Systems that guarantee neither liveness nor safety are not
-considered fault tolerant. The paper concludes with discussion on
+The paper aims to establish definitions of faults and fault tolerance in
+distributed systems, specifically in the asynchronous network model. It
+models a distributed system as a state machine that transitions between
+local states through guarded commands, describing a fault as a possible,
+but unwanted transition. It presents four forms of fault tolerance:
+masking, fail-safe, non-masking, and not fault tolerance. Masking fault
+tolerance means that the liveness and safety properties of a system are
+guaranteed in the event of a fault. Fail-safe fault-tolerance guarantees
+safety but not liveness. Non-masking fault-tolerance guarantees liveness
+but not safety. Systems that guarantee neither liveness nor safety are
+considered not fault tolerant. The paper concludes with discussion on
 tolerating faults with redundancy in either time or space, detecting
 faults, and trying to recover from them. Fault detection is needed in
 order to ensure safety properties, and recovery is needed to ensure
