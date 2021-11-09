@@ -125,11 +125,12 @@ what makes the example a ghost deadlock.
 
 Running list of typos / issues found in the paper:
 
-  * (to be filled in by scribes, if any)
+  * N/A
 
 ## Other
 
 Any interesting points or questions from the group discussion that
 didn't fit above:
 
-  * (to be filled in by scribes, if any)
+  * Brief note in class about how perfect failure detection is
+      impossible in an asynchronous environment.
