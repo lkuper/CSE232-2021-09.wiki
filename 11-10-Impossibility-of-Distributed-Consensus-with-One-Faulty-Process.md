@@ -8,7 +8,9 @@
 
 ### Q1
 
-TBA
+*(Contributed by [@pan-jessica](https://github.com/pan-jessica))*
+
+In lecture, we talked about the properties of consensus being termination, agreement, and validity. How would you define “partially correct” and “totally correct” in terms of these three properties?
 
 #### Discussion summary for Q1
 
@@ -16,7 +18,9 @@ TBA
 
 ### Q2
 
-TBA
+*(Contributed by [@nliittsc](https://github.com/nliittsc))*
+
+When reading theoretical papers, it is important to understand where certain assumptions are being used. In their proof of theorem 1, the authors opt for a proof by contradiction, by assuming that there is a totally correct protocol P in spite of a faulty process. Recall a *totally correct* process is necessarily *partially correct*. Where is *partial correctness* used in the proof? (Cite a paragraph, or lemma.)  What is derived from that assumption? Where is the assumption that the a process is *faulty* used? What is derived as a result? If you have extra time, say why these assumptions are important to the overall proof. 
 
 #### Discussion summary for Q2
 
@@ -24,12 +28,11 @@ TBA
 
 ### Q3
 
-TBA
+The authors conclude the paper by suggesting that perhap consensus *can* be solved "in practice" by altering the model or the problem specification.  Can you think of another example of "more refined models of distributed computing that better reflect realistic assumptions" or of "less stringent requirements on the solution to such problems"?
 
 #### Discussion summary for Q3
 
 (to be filled in by scribes)
-
 
 ## Errata
 
