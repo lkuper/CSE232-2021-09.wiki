@@ -14,7 +14,11 @@ Look at Figure 2 of the [RADOS paper](https://ceph.io/assets/pdfs/weil-rados-pds
 
 #### Discussion summary for Q1
 
-(to be filled in by scribes)
+When comparing chain replication with splay replication, since the head node updates all other nodes *parallelly*, we *significantly improve update latency*, *and therefore update throughput,* in splay replication.
+
+When comparing primary-backup replication with splay replication, since (in splay replication) the head node handles updates (writes) and the tail node handles queries (reads), we get a *lower query latency in splay replication.*
+
+So, in a nutshell, splay replication combines the best of both chain replication and primary-backup (referred to as primary-copy in this RADOS paper) replication while gaining latency and throughput benefits over primary-backup replication.
 
 ### Q2
 
@@ -30,6 +34,17 @@ Under what circumstances do you think passive replication would be better?  Unde
 
 #### Discussion summary for Q2
 
+Passive replication is preferable when the computation load is heavy, and the result is light, i.e., it can be transmitted easily to other nodes.
+E.g., the dot product of two large vectors, which is a single number.
+Passive replication can be non-deterministic.
+
+Active replication (or State Machine Replication) is preferable if the state machine change is significant and communication bandwidth is scarce.
+Also, according to [1], active replication is the preferable choice when dealing with real-time systems that require quick response even under the presence of faults or with systems that must handle Byzantine Faults. 
+It is a common design. Active Replication can be used in systems with low bandwidth and computation power. Ex: an SQL query with a large result
+
+[1]:https://jaksa.wordpress.com/2009/05/01/active-and-passive-replication-in-distributed-systems/
+
+
 *(Contributed by [@Smruthi-Pobbathi](https://github.com/Smruthi-Pobbathi))*
 
 ### Q3
@@ -38,7 +53,10 @@ The paper says, "Our current prototype is intended primarily for use in relative
 
 #### Discussion summary for Q3
 
-(to be filled in by scribes)
+There are two problems in using chain replication with wide-area networks compared to local-area networks: latency and homogeneity.
+Since the nodes are spread over a larger area in wide-area networks, update (write) latency can become a significant factor as information flows sequentially from the head node through every node in the chain.
+Also, since we can have nodes spread across different regions, there is a higher chance of heterogeneous hardware configurations, leading to load imbalances. Additionally, in a WAN, one has less control over the transparency of the network when compared to LAN. Furthermore, chain replication relies on guaranteed communication to determine when a switch goes down to implement the fail-stop model. It is much more difficult to tell when a switch goes down in a WAN when compared to LAN, making it challenging to implement the fail-stop model, and therefore chain replication in WAN.
+
 
 ## Errata
 
