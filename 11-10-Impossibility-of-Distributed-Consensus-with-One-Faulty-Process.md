@@ -24,7 +24,9 @@ When reading theoretical papers, it is important to understand where certain ass
 
 #### Discussion summary for Q2
 
-(to be filled in by scribes)
+The assumption of partial correctness is largely used in the derivation of Lemma 2, in the first paragraph. By assuming partial correctness, the authors are able to claim that the protocol *P* has both 0-valent and 1-valent initial configurations. 
+
+The assumption that a process is faulty is also used in Lemma 2, in the second paragraph. They assume there is an admissible deciding run in which a process *p* takes no steps. Since a process is faulty if it does not take infinitely many steps, the assumption that a process is faulty is being used here. Using the associated schedule σ from this run, the authors derive a bivalent initial configuration, proving the lemma.
 
 ### Q3
 
