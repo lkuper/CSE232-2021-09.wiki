@@ -39,10 +39,10 @@ E.g., the dot product of two large vectors, which is a single number.
 Passive replication can be non-deterministic.
 
 Active replication (or State Machine Replication) is preferable if the state machine change is significant and communication bandwidth is scarce.
-Also, according to [1], active replication is the preferable choice when dealing with real-time systems that require quick response even under the presence of faults or with systems that must handle Byzantine Faults. 
+Also, according to this [source], active replication is the preferable choice when dealing with real-time systems that require quick response even under the presence of faults or with systems that must handle Byzantine Faults. 
 It is a common design. Active Replication can be used in systems with low bandwidth and computation power. Ex: an SQL query with a large result
 
-[1]:https://jaksa.wordpress.com/2009/05/01/active-and-passive-replication-in-distributed-systems/
+[source]:https://jaksa.wordpress.com/2009/05/01/active-and-passive-replication-in-distributed-systems/
 
 
 *(Contributed by [@Smruthi-Pobbathi](https://github.com/Smruthi-Pobbathi))*
