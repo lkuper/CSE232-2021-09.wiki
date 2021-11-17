@@ -34,7 +34,17 @@ The authors conclude the paper by suggesting that perhap consensus *can* be solv
 
 #### Discussion summary for Q3
 
-It turns out that just because it is impossible to reach consensus in the crash fault, asynchronous model, it does not mean that in-practice, applications don’t attempt to reach consensus. In real-world applications, we can usually get away with having a non-idealistic consensus protocol by relaxing one or more model assumptions - that is, changing the problem specification. A common example of this is using timeouts which adds synchrony to the system (and thus relaxes the asynchronous model specification). Another example is exactly once message delivery.
+It turns out that just because it is impossible to reach consensus in the crash fault, asynchronous model, it does not mean that in-practice, applications don’t attempt to reach consensus. In real-world applications, we can usually get away with having a non-idealistic consensus protocol by relaxing one or more model assumptions - that is, changing the problem specification. 
+
+A few common examples of this can be:
+A) Using timeouts- 
+This adds synchrony to the system (and thus relaxes the asynchronous model specification). Example: Paxos uses timeouts.
+B) Exactly-once message delivery/exactly-once processing- 
+Many systems claim to do this. These are effectively exactly-once processing and not exactly once delivered. So even though messages were sent more than once, messages are effectively processed only once if they are idempotent in nature.
+C) Probabilistic models/Agreement with probability approaching 1- 
+We can probabilistically solve consensus if all we care about is consensus happening with arbitrarily high probability.
+D) Probabilistic models/Termination with probability approaching 1- 
+Here we can assume that the longer the run gets, the less probable it is to get terminated. So, we can cutoff algorithm and start over again
 
 ## Errata
 
