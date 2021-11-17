@@ -44,7 +44,7 @@ B) Exactly-once message delivery/exactly-once processing- Many systems claim to 
 
 C) Probabilistic models/Agreement with probability approaching 1- We can probabilistically solve consensus if all we care about is consensus happening with arbitrarily high probability.
 
-D) Probabilistic models/Termination with probability approaching 1- Here we can assume that the longer the run gets, the less probable it is to get terminated. So, we can cut off the algorithm and start over again.
+D) Probabilistic models/Termination with probability approaching 1- Here we can assume that the longer the run gets, the less probable it is to terminate. So, we can cut off the algorithm and start over again.
 
 ## Errata
 
