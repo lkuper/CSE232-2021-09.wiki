@@ -24,6 +24,7 @@ Condition 2 is equivalent to the validity.
 
 So the partially correct algorithm only guarantees agreement and validity and does not guarantee termination.
 
+
 According to Paper, a totally correct consensus algorithm is partially correct(validity and agreement), and satisfy the following condition:-
 
 (1) every admissible run is a deciding run. 
