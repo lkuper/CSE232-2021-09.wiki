@@ -26,7 +26,7 @@ So the partially correct algorithm only guarantees agreement and validity and do
 
 According to Paper, a totally correct consensus algorithm is partially correct(validity and agreement), and satisfy the following condition:-
 
-1) every admissible run is a deciding run. 
+(1) every admissible run is a deciding run. 
 This condition is equivalent to termination.
 
 So, totally correct consensus algorithm guarantees all three properties required to reach consensus - termination, agreement and validity. This is an ideal algorithm and is generally difficult to implement. 
