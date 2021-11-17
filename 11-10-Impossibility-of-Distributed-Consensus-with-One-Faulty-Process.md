@@ -15,6 +15,7 @@ In lecture, we talked about the properties of consensus being termination, agree
 #### Discussion summary for Q1
 
 According to Paper, a partial correct algorithm satisfy the following conditions:-
+
 (1) No accessible configuration has more than one decision value.
 Condition 1 is equivalent to the agreement. 
 
@@ -24,6 +25,7 @@ Condition 2 is equivalent to the validity.
 So the partially correct algorithm only guarantees agreement and validity and does not guarantee termination.
 
 According to Paper, a totally correct consensus algorithm is partially correct(validity and agreement), and satisfy the following condition:-
+
 1) every admissible run is a deciding run. 
 This condition is equivalent to termination.
 
