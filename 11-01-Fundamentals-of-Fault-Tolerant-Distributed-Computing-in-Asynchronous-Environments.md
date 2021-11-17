@@ -108,9 +108,11 @@ incorrect conclusion can be reached. Observe the following diagram:
 
 ![Ghost protocol example](11-01-21-images/ghost_protocol.png)
 
-The snapshot contains the events to the left of the cut (the past) and
-thus contains none of the events to the right of the cut (the future).
-From the perspective of this snapshot:
+This diagram is based on Figure 4.2 in Babaoğlu and Marzullo's
+*Consistent Global States of Distributed Systems: Fundamental Concepts
+and Mechanisms*. The snapshot contains the events to the left of the cut
+(the past) and thus contains none of the events to the right of the cut
+(the future). From the perspective of this snapshot:
 
 - A sent a request to C and is awaiting a response
 - C sent a request to B and is awaiting a response
