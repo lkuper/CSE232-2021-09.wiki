@@ -14,7 +14,7 @@ In lecture, we talked about the properties of consensus being termination, agree
 
 #### Discussion summary for Q1
 
-(to be filled in by scribes)
+We discussed that a totally correct consensus algorithm guarantees all three properties required to reach consensus - termination, agreement and validity. This is an ideal algorithm and is generally difficult to implement. A partially correct algorithm, on the other hand, only guarantees agreement and validity and does not guarantee termination.
 
 ### Q2
 
@@ -34,7 +34,7 @@ The authors conclude the paper by suggesting that perhap consensus *can* be solv
 
 #### Discussion summary for Q3
 
-(to be filled in by scribes)
+It turns out that just because it is impossible to reach consensus in the crash fault, asynchronous model, it does not mean that in-practice, applications don’t attempt to reach consensus. In real-world applications, we can usually get away with having a non-idealistic consensus protocol by relaxing one or more model assumptions - that is, changing the problem specification. A common example of this is using timeouts which adds synchrony to the system (and thus relaxes the asynchronous model specification). Another example is exactly once message delivery.
 
 ## Errata
 
