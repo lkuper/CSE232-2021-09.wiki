@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-The paper provides a definition for safety properties and examples (such as mutual exclusion, deadlock detection, first-come-first-serve, and partial correctness) to support the idea. Later, it gives a formal definition for liveness properties and provides related examples (such as starvation freedom, termination, and guaranteed service). In addition, the reading also differentiates between liveness, uniform liveness, and absolute liveness and describes how liveness property is a subset of uniform and absolute liveness properties. Finally, the reading demonstrates how “every property P is the intersection of a safety property and a liveness property.”
+The paper remarks the formal definition of properties as classes of executions. Then, it provides a definition for safety properties, with examples like mutual exclusion, deadlock detection, first-come-first-serve, and partial correctness to support the idea. Later, it gives a formal definition for liveness properties and provides related examples, such as starvation freedom, termination, and guaranteed service. In addition, the reading also differentiates between liveness, uniform liveness, and absolute liveness. The class of absolute liveness properties is a subset of the class of uniform liveness properties, which in turn is a subset of the class of (all) liveness properties. Finally, the reading demonstrates how “every property P is the intersection of a safety property and a liveness property.”
 
 ## Discussion questions
 
