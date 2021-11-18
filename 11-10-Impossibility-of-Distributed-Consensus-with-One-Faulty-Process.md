@@ -2,7 +2,10 @@
 
 ## Paper overview
 
-(to be filled in by scribes)
+The paper establishes a proof of the impossibility of having a totally-correct consensus protocol in an asynchronous crash-fault model of a distributed system. It models a distributed system where processes change state in steps, each of which is defined by an event. These steps result in a change in configuration of the system. The paper uses 3 lemmas progressively to prove the result. Lemma one from the paper says that schedules that are disjoint are commutative, leading to the same end configuration. Lemma two proves that some initial configuration is bi-valent, by disproving a contradiction using two adjacent configurations that differ by only one initial value. Lemma three proves using contradiction, that when starting with an initial bi-valent configuration, it always results in an end state of a bi-valent configuration. These three proofs are sufficient to show that such a consensus protocol cannot be totally correct.
+
+The authors say that the proofs derived do not by any means establish that such problems cannot be solved in practice, but that realistic assumptions have to be made and concessions built into the system to solve such a problem.
+
 
 ## Discussion questions
 
