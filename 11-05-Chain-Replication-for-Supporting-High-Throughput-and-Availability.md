@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-(to be filled in by scribes)
+This paper proposes the replication and request-processing protocol called chain replication. In chain replication, a chain of processes are selected to maintain a volume (group) of objects. Write requests go to the head of the chain, which after applying the write passes it to the next node, until the write reaches the tail of the chain. Read requests, on the other hand, go to the tail of the chain. The paper also talks about how process failures are handled, and how nodes can be removed and added to chains. It also talks about different strategies for distributing volumes of objects among the servers. The paper assumes the fail-stop model, with a master (or a cluster of masters) that orchestrates topology changes. Different cluster settings are also discussed, and the paper asserts chain replication to be best for homogenous LAN clusters. Lastly, the paper discusses the similarities and the differences between chain replication and the primary-backup protocol.
 
 ## Discussion questions
 
