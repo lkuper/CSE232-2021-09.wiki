@@ -84,7 +84,7 @@ sets is to make use of congruence classes modulo n, where n is the
 number of proposers. Assume there are n proposers. Proposer 0 can only
 use proposal numbers from the set of integers congruent to 0 mod n: { 0,
 n, 2n, 3n, … }. Proposer 1 can only use proposal numbers from the set of
-integers congruent to 1 mod n: { 1, n + 1, 2n + 1, 3n + 1, … } So, any
+integers congruent to 1 mod n: { 1, n + 1, 2n + 1, 3n + 1, … }. So, any
 proposer m, where 0 <= m < n (assuming 0-based indexing) can only select
 integers in a monotonically increasing fashion from the set of numbers
 congruent to m modulo n.
