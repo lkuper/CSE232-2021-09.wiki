@@ -2,10 +2,10 @@
 
 ## Paper overview
 
-The paper was written as a response to Lamport’s original paper on the
-Paxos algorithm, [“The Part-Time
-Parliament.”](https://lamport.azurewebsites.net/pubs/lamport-paxos.pdf).
-“Paxos Made Simple” and “The Part-Time Parliament” both present the same
+The paper was written as a response to Lamport's original paper on the
+Paxos algorithm, ["The Part-Time
+Parliament."](https://lamport.azurewebsites.net/pubs/lamport-paxos.pdf).
+"Paxos Made Simple" and "The Part-Time Parliament" both present the same
 algorithm to achieve consensus (given algorithm termination) among
 distributed servers in the asynchronous network model. The algorithm
 itself assumes the crash fault model and guarantees safety, but not
@@ -23,7 +23,7 @@ Paxos.
 Take a few minutes (no more than two or three) to skim through [the
 original Paxos
 paper](https://lamport.azurewebsites.net/pubs/lamport-paxos.pdf) that
-predated "Paxos Made Simple".  Why do you think this paper was
+predated "Paxos Made Simple". Why do you think this paper was
 considered so hard to understand that it warranted a simpler rewrite?
 
 #### Discussion summary for Q1
@@ -36,9 +36,9 @@ translate the presented procedures in terms of Greek parliament to
 procedures to be performed in a distributed system. The original paper
 also was also extremely technical, with many of the required conditions
 in Paxos expressed in first-order logic, which is assumedly one of the
-things Lamport was referring to when he noted in “Paxos Made Simple”
-that “[the] Paxos algorithm, when presented in plain English, is very
-simple.” So why did Lamport write the paper this way? Most likely
+things Lamport was referring to when he noted in "Paxos Made Simple"
+that "[the] Paxos algorithm, when presented in plain English, is very
+simple." So why did Lamport write the paper this way? Most likely
 because Lamport had already established himself in the field and no
 longer felt the need to prove anything. He wrote it as a fantastical
 narrative solely because he wanted to and probably found it more
@@ -57,10 +57,10 @@ proposer (leader) should be elected to guarantee termination?
 
 #### Discussion summary for Q2
 
-The paper states in section 2.4 that “[it’s] easy to construct a
+The paper states in section 2.4 that "[it's] easy to construct a
 scenario in which two proposers each keep issuing a sequence of
-proposals with increasing numbers, none of which are ever chosen.” This
-specific scenario is referred to as the “Dueling Proposers.” Lamport
+proposals with increasing numbers, none of which are ever chosen." This
+specific scenario is referred to as the "Dueling Proposers." Lamport
 suggests that a distinguished proposer be elected in order to guarantee
 forward progress. Since there is only ever one proposer proposing values
 to accept, there is never a case in which two proposers are dueling.
