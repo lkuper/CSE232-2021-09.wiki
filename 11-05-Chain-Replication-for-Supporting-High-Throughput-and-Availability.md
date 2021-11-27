@@ -16,7 +16,7 @@ Look at Figure 2 of the [RADOS paper](https://ceph.io/assets/pdfs/weil-rados-pds
 
 When comparing chain replication with splay replication, since the head node updates all other nodes *in parallel*, we *significantly improve update latency*, *and therefore update throughput,* in splay replication.
 
-When comparing primary-backup replication with splay replication, since (in splay replication) the head node handles updates (writes) and the tail node handles queries (reads), we get a *lower query latency in splay replication.*
+When comparing primary-backup replication with splay replication, since (in splay replication) the head node handles updates (writes) and the tail node handles queries (reads), we get a *lower query latency in splay replication.* Furthermore, splay replication (similar to chain replication) can improve overall throughput because of its segregation of responsibilities — The tail responding to read queries on its own, and the head receiving write requests.
 
 So, in a nutshell, splay replication combines the best of both chain replication and primary-backup (referred to as primary-copy in this RADOS paper) replication while gaining latency and throughput benefits over primary-backup replication. This comes at a similar bandwidth usage to p/b, which is more than what chain replication uses.
 
@@ -36,14 +36,10 @@ Under what circumstances do you think passive replication would be better?  Unde
 
 Passive replication is preferable when the computation load is heavy, and the result is light, i.e., it can be transmitted easily to other nodes.
 E.g., the dot product of two large vectors, which is a single number.
-Passive replication can be non-deterministic.
 
-Active replication (or State Machine Replication) is preferable if the state machine change is significant and communication bandwidth is scarce.
-Also, according to this [source], active replication is the preferable choice when dealing with real-time systems that require quick response even under the presence of faults or with systems that must handle Byzantine Faults. 
-It is a common design. Active Replication can be used in systems with low bandwidth but significant computation power in each process. Ex: an SQL query with a large result
+Non-deterministic operations can be handled well with passive replication, as even if the computation is non-deterministic, it will be only done once on one replica, and the result would be propagated to the others.
 
-[source]:https://jaksa.wordpress.com/2009/05/01/active-and-passive-replication-in-distributed-systems/
-
+Alternatively, active replication (or State Machine Replication) is preferable when bandwidth is scarce and propagating the change results requires significant communication, and each machine has the resources to compute all update results. Ex: an SQL query with a large result.
 
 *(Contributed by [@Smruthi-Pobbathi](https://github.com/Smruthi-Pobbathi))*
 
