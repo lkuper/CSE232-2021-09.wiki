@@ -2,7 +2,16 @@
 
 ## Paper overview
 
-(to be filled in by scribes)
+This paper was written by distributed systems developers at Google who were
+trying to share their experience of taking the well-established Paxos algorithm,
+implementing it, and integrating it into Chubby, their fault-tolerant file
+system. The authors describe the Chubby implementation in depth, focusing on the
+parts of the Paxos algorithm that needed refining for use in a real-world
+application. Specifically, the authors needed to add additional mechanisms on
+top of the Paxos algorithm since the original algorithm specification did not
+cover it. The paper concludes with the authors' thoughts about the gap between
+distributed algorithm specifications and implementations, and includes a call
+for distributed systems tooling to make such systems easier to develop.
 
 ## Discussion questions
 
