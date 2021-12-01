@@ -4,6 +4,8 @@
 
 (to be filled in by scribes)
 
+
+
 ## Discussion questions
 
 ### Q1
@@ -16,6 +18,8 @@ The previous paper we read, “Paxos Made Live," discusses the fault-tolerant sy
 
 (to be filled in by scribes)
 
+Dynamo prioritizes availability, whereas Chubby prioritizes consistency. Dynamo's choice to accept all writes and only surface conflicts to clients at read-time demonstrates that it sacrifices C(onsistency) from CAP in favor of A(valability).
+
 ### Q2
 
 *(Contributed by [@nliittsc](https://github.com/nliittsc))*
@@ -26,6 +30,10 @@ Dynamo uses what is called a gossip-style method for failure detection. Roughly,
 
 (to be filled in by scribes)
 
+An advantage of a decentralized failure detection model is that every node can gain some perspective on which nodes are currently available. The ability to have some view of other nodes' availability is not hampered by the scale of the cluster or the outage of some particular node. However, a disadvantage of this approach is that each node develops a separate perspective of other nodes' availability. Assuming that nodes eventually arrive at the same perspective, there's still significant time periods where the nodes' do not agree about which nodes are available. In case of a network partition, the nodes on one side of the partition would conclude that the nodes on the other side are down, but nodes on both sides are wrong in this case.
+
+An advantage of a centralized failure detection model is that most nodes will agree about which other nodes are up or down, because most nodes will have an up-to-date perspective provided by the centralized detector. Disadvantages of this approach include: The detector is a single point of failure, for a large scale cluster the detector might not fail but it could become slow and inaccurate, and that in case of a network partition the detector will necessarily be on one side of the partition. On the detector side of the partition, nodes will see the other side as down. On the other side of the partition, it's not clear what nodes will see; perhaps they'll just use the stale view, or perhaps they fall back to a decentralized approach.
+
 ### Q3
 
 What exactly does the paper mean by "at Amazon, SLAs are expressed and measured at the 99.9th percentile of the distribution"?  What is an SLA, and what distribution are the authors talking about?  What would the alternative be?
@@ -33,6 +41,10 @@ What exactly does the paper mean by "at Amazon, SLAs are expressed and measured 
 #### Discussion summary for Q3
 
 (to be filled in by scribes)
+
+An SLA measured at the 99.9th percentile means that 99.9% of some category of things will fall within SLA. So if the category is "request response time" and the SLA is "less than 50ms" then it meas that 99.9% of requests will have a response in less than 50ms.
+
+An alternative might be measure the SLA in terms of the average, or the maximum. However, an SLA for "average response time of 50ms" could admit a very noisy distribution of response times (many taking 1ms, and some taking seconds). Likewise, an SLA for "maximum response time of 50ms" is too inflexible and would frequently be broken by unpredictable network spikes, occasional OS swapping, etc.
 
 ### Q4
 
