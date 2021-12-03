@@ -18,7 +18,7 @@ The previous paper we read, “Paxos Made Live," discusses the fault-tolerant sy
 
 (to be filled in by scribes)
 
-Dynamo prioritizes availability, whereas Chubby prioritizes consistency. Dynamo's choice to accept all writes and only surface conflicts to clients at read-time demonstrates that it sacrifices C(onsistency) from CAP in favor of A(valability). Another difference is that Chubby has a strict master/replica hierarchy, while Dynamo has no hierarchy among its nodes. 
+Dynamo prioritizes availability, whereas Chubby prioritizes consistency. Dynamo's choice to accept all writes and only surface conflicts to clients at read-time demonstrates that it sacrifices C(onsistency) from CAP in favor of A(valability). Another difference is that Chubby has a strict master/replica hierarchy, while Dynamo has no hierarchy among its nodes. This is important, because Dynamo is made to run on a large and varying number of nodes. Chubby, on the other hand, use only a small number of nodes, and does not allow additions are deletions.
 
 ### Q2
 
