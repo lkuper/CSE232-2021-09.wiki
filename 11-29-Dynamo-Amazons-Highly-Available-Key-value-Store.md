@@ -18,7 +18,10 @@ The previous paper we read, “Paxos Made Live," discusses the fault-tolerant sy
 
 (to be filled in by scribes)
 
-Dynamo prioritizes availability, whereas Chubby prioritizes consistency. Dynamo's choice to accept all writes and only surface conflicts to clients at read-time demonstrates that it sacrifices C(onsistency) from CAP in favor of A(valability). Another difference is that Chubby has a strict master/replica hierarchy, while Dynamo has no hierarchy among its nodes. This is important, because Dynamo is made to run on a large and varying number of nodes. Chubby, on the other hand, use only a small number of nodes, and does not allow additions are deletions.
+Dynamo prioritizes availability, whereas Chubby prioritizes consistency. Dynamo's choice to accept all writes and only surface conflicts to clients at read-time demonstrates that it sacrifices C(onsistency) from CAP in favor of A(valability). 
+Another difference is that Chubby has a strict master/replica hierarchy, while Dynamo has no hierarchy among its nodes. This is important, because Dynamo is made to run on a large and varying number of nodes. Dynamo uses consistent hashing and circular arrangement of nodes for better scalability, while Chubby on the other hand, uses only a fixed set of linearly arranged nodes and does not allow additions or deletions.
+Chubby relies on Paxos algorithm to reach consensus while Dynamo leaves it to the client application to decide on the value, while providing some basic conflict resolution mechanisms like ‘Last Write wins’. 
+
 
 ### Q2
 
@@ -46,6 +49,11 @@ An SLA, or Service Level Agreement, is measured at the 99.9th percentile means t
 
 An alternative might be to measure the SLA in terms of the average, or the maximum. However, an SLA for "average response time of 50ms" could admit a very noisy distribution of response times (many taking 1ms, and some taking seconds). Likewise, an SLA for "maximum response time of 50ms" is too inflexible and would frequently be broken by unpredictable network spikes, occasional OS swapping, etc.
 
+This isn’t necessary because if 99.9% of requests meet the time threshold, it is likely that the average time per request is also incredibly low. 
+
+SLA provides the metrics that services/clients tend to really care about ie., how fast are the slowest response times. It provides an assurance that some of the slowest of queries are returned within a specified latency, as long as it is within 99.9% of the distribution.
+
+
 ### Q4
 
 Section 2.3 of the paper states, "Many traditional data stores execute conflict resolution during writes and keep the read complexity simple [7]. In such systems, writes may be rejected if the data store cannot reach all (or a majority of) the replicas at a given time. On the other hand, Dynamo targets the design space of an “always writeable” data store (i.e., a data store that is highly available for writes)... this requirement forces us to push the complexity of conflict resolution to the reads in order to ensure that writes are never rejected."  What type of system would benefit from being "always readable", with conflict resolution on writes rather than reads? Name a few examples.
@@ -54,11 +62,15 @@ Section 2.3 of the paper states, "Many traditional data stores execute conflict 
 
 (to be filled in by scribes)
 
+Some examples are bank application systems and version control systems. These require writes to be resolved before writing to the disk because it is dangerous to allow multiple versions of data to exist. For eg. A bank application cannot be showing different balances to a client application querying it. Version control systems like Git require a file to have a single source of truth and there cannot be conflicting information on it. 
+
 ## Errata
 
 Running list of typos / issues found in the paper:
 
   * (to be filled in by scribes, if any)
+
+"by examine their vector clocks" -> "by examining their vector clocks" in Section 4.4
   
 ## Other
 
