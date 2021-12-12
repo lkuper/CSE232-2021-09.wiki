@@ -13,9 +13,9 @@ Section 3.3 of the paper discusses how MapReduce handles crash faults.  When dis
 
 #### Discussion summary for Q1
 
-One way of looking at this statement is from a simple probability perspective -- since there is only a single master, its probability of failure out of $N$ nodes is $1/N$. In contrast, the probability of failure of any worker nodes is $(N-1)/N$.
+One way of looking at this statement is from a simple probability perspective -- if we assume each node has the same low rate of failure, since there is only a single master the chance of of master failure at any given time is low. However for the worker nodes, since there are many, the chance of failure of at least one node at any given time is much greater.  
 
-As there is nothing about MapReduce that is decentralized, they do not particularly care about redundancy and the associated complexity with choosing one amongst multiple nodes that we see in Paxos.
+As there is nothing about MapReduce that is decentralized, we do not need to worry about redundancy for the master and can avoid the associated complexity with choosing one amongst multiple nodes like we see in Paxos.
 
 ### Q2
 
