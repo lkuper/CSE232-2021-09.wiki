@@ -2,7 +2,8 @@
 
 ## Paper overview
 
-This paper outlines the internals of the Map and Reduce programming model meant to process large datasets. The report addresses the problem of building applications that tackle large datasets, typically those that require some form of processing to gain insights. The paper's essential contribution is the development of a simple interface(MapReduce library) that allows for automatic parallelization and distribution of large-scale computations. The computations run on regular/commodity PC appliances. 
+This paper outlines the internals of the Map and Reduce programming model meant to process large datasets. The report addresses the problem of building applications that tackle large datasets; typically those that require some form of processing to gain insights. The paper's essential contribution is the development of a simple interface (the MapReduce library) that allows automatic parallelization and distribution of large-scale computations. The computations run on regular/commodity computers and don't require any specific hardware.
+
 ## Discussion questions
 
 ### Q1
@@ -13,9 +14,10 @@ Section 3.3 of the paper discusses how MapReduce handles crash faults.  When dis
 
 #### Discussion summary for Q1
 
-One way of looking at this statement is from a simple probability perspective -- if we assume each node has the same low rate of failure, since there is only a single master the chance of of master failure at any given time is low. However for the worker nodes, since there are many, the chance of failure of at least one node at any given time is much greater.  
+One way of looking at this statement is from a simple probability perspective -- since there is only a single master, its probability of failure out of `N` nodes is `1/N`. In contrast, the probability of failure of any worker nodes is `(N-1)/N`.
 
-As there is nothing about MapReduce that is decentralized, we do not need to worry about redundancy for the master and can avoid the associated complexity with choosing one amongst multiple nodes like we see in Paxos.
+As there is nothing about MapReduce that is decentralized, they do not particularly care about redundancy and the associated complexity with choosing one amongst multiple nodes that we see in Paxos.
+
 
 ### Q2
 
@@ -26,15 +28,18 @@ classes of MapReduce operations".  What are some examples of applications that w
 
 #### Discussion summary for Q2
 
-Combiner functions are local executions of the user-defined Reduce functions at the Map nodes before the Shuffle. So, they can only be executed for Reduce functions that are associative and commutative. 
-Examples include:
-Counting the number of words in documents
-Removing duplicate occurrences of words in documents
-Finding the maximum or minimum in a large list of numbers
+Combiner functions are usually local executions of the user-defined Reduce functions at the Map nodes before the Shuffle. They can be anything that lessens the amount of data to be shuffled, without changing the result of the whole computation.
+Generally, to use the same reduce function as the combine function, they can only be executed for Reduce functions that are associative and commutative.
 
-An example of a Reduce function that cannot be applied as Combiner is the average of elements, i.e., sum of all elements, divided by the total no. of elements.
-With the Combiner, if the first Map worker computes the average of $1, 2, 3$ =>$ $average = (1+2+3)/3 = 2$$, while the second Map worker computes the average of $4, 5$ => $$average = (4+5)/2 = 4.5$$, which will result in intermediate results $2$ and $4.5$ at the Reduce worker => $$final average = (2+4.5)/2 = 3.25$$.
-But if there is no Combiner stage, the final average would be $$(1+2+3+4+5)/5 = 3$$, which is not equal to $3.25$.
+Examples include:
+- Counting the number of words in documents
+- Removing duplicate occurrences of words in documents
+- Finding the maximum or minimum in a large list of numbers
+
+An example of a Reduce function that cannot be applied as a Combiner is the average of elements, i.e., sum of all elements, divided by the total no. of elements. An easy fix for this though, is propagating the sums and the counts instead of the averages.
+
+With the first Combiner (i.e., the wrong one), if the first Map worker computes `Avg(1, 2, 3) = 2`, while the second Map worker computes `Avg(4, 5) = 4.5`, which will result in intermediate results `2` and `4.5`, and the Reduce worker computes `Avg(2, 4.5) = 3.25`.
+But if there is no Combiner stage, the final average would be `Avg(1, 2, 3, 4, 5) = 3`, which is not equal to `3.25`.
 
 ### Q3
 
@@ -44,6 +49,7 @@ Sorting with MapReduce seems to require very little code.  The paper explains th
 
 A crucial point in Google’s implementation of the TeraSort benchmark is the Map function that “extracts a 10-byte sorting key from a text line” and the Shuffle function that “has built-in knowledge of the distribution of keys”, which it uses to order and sort the intermediate key-value pairs.
 
+Simply put, the distribution of the keys has to be known beforehand, or, for example, it should be computed with another M/R computation. Then, the shuffle phase tries to break the key range down to R ranges (where R is the number of Reduce workers), and then each Reduce worker sorts its own smaller range.
 
 Running list of typos / issues found in the paper:
 
