@@ -2,7 +2,7 @@
 
 ## Paper overview
 
-This paper outlines the internals of the Map and Reduce programming model meant to process large datasets. The report addresses the problem of building applications that tackle large datasets; typically those that require some form of processing to gain insights. The paper's essential contribution is the development of a simple interface (the MapReduce library) that allows automatic parallelization and distribution of large-scale computations. The computations run on regular/commodity computers and don't require any specific hardware.
+This paper outlines the internals of the MapReduce programming model meant to process large datasets. The report addresses the problem of building applications that tackle large datasets; typically those that require some form of processing to gain insights. The paper's essential contribution is the development of a simple interface (the MapReduce library) that allows automatic parallelization and distribution of large-scale computations. The computations run on regular/commodity computers and don't require any specific hardware.
 
 ## Discussion questions
 
@@ -14,9 +14,9 @@ Section 3.3 of the paper discusses how MapReduce handles crash faults.  When dis
 
 #### Discussion summary for Q1
 
-One way of looking at this statement is from a simple probability perspective -- since there is only a single master, its probability of failure out of `N` nodes is `1/N`. In contrast, the probability of failure of any worker nodes is `(N-1)/N`.
+One way of looking at this statement is from a simple probability perspective -- since there is only a single master, its probability of failure out of `N` nodes is `1/N`. In contrast, the probability of failure of any worker nodes is `(N-1)/N`. Note that `N` here is typically very large, easily on the order of tens or hundreds of thousands.
 
-As there is nothing about MapReduce that is decentralized, they do not particularly care about redundancy and the associated complexity with choosing one amongst multiple nodes that we see in Paxos.
+There is nothing about MapReduce that is decentralized. They do not particularly care about redundancy of the master and the associated complexity of choosing one amongst multiple nodes as seen in Paxos. On the other hand, they care about redundant execution, and tasks' failure/slowness results in retries.
 
 
 ### Q2
