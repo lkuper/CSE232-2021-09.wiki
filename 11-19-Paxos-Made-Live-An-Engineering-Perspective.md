@@ -4,8 +4,8 @@
 
 This paper was written by distributed systems developers at Google who were
 trying to share their experience of taking the well-established Paxos algorithm,
-implementing it, and integrating it into Chubby, their fault-tolerant file
-system. The authors describe the Chubby implementation in depth, focusing on the
+implementing it, and integrating it into Chubby, their fault-tolerant lock service and file
+system (similar to Apache ZooKeeper and Etcd). The authors describe the Chubby implementation in depth, focusing on the
 parts of the Paxos algorithm that needed refining for use in a real-world
 application. Specifically, the authors needed to add additional mechanisms on
 top of the Paxos algorithm since the original algorithm specification did not
@@ -43,6 +43,13 @@ need to address things that the specification doesn’t address, either because
 they were assumed by the specification, or weren’t mentioned and are needed in
 order for the implementation to work correctly.
 
+Note on the term **master**: The paper uses the term "master" in three places:
+1. Section 2: Chubby itself has a master. This is the node that handles read/write requests to Chubby.
+1. Section 4.2: The coordinator of the multi-Paxos algorithm, which sends a propose message for multiple Paxos rounds, is called a master.
+1. Section 5.2: Regarding master leases, where the multi-Paxos master stays the master for longer, so that a) other Paxos nodes cannot propose higher sequence numbers, and as a result b) the master has up-to-date data and can serve read requests locally.
+
+Noting the layered design of the whole thing, the latter two masters noted above refer to the Fault-tolerant Log. The middle layer, i.e. the Fault-tolerant DB, is simply a client of the that uses the Log like a write-ahead log, and maintains the _current_ state of the DB in its own data structures. On the other hand, the first "master" refers to Chubby itself. While the authors mention that their layered architecture makes their code easier to reason about and more reusable, it's not hard to imagine that they put in some extra interfaces to allow the Chubby master to run on the same instance that is running the Log master, hence reducing bandwidth usage between the two. Also, another path they may have taken is making the Chubby layer stateless after adding the reliable Paxos layer, so that the first mentioned master, i.e. the Chubby master, is no longer required. This would require allowing multiple nodes to talk to the Paxos master at the same time.
+
 ### Q2
 
 Section 6.2 of the paper describes a "database consistency check" and various
@@ -58,8 +65,7 @@ illegal memory accesses. Paxos cannot guarantee strong consistency in the
 Byzantine fault model.
 
 However, it is worth noting that the definition of "consistency" as implied by
-"Paxos Made Live" **is not** the same as the definition established in class in
-terms of a distributed system. The paper’s use of consistency more closely
+"Paxos Made Live" **is not** the same as consistency as in distributed data consistency models that mean following causality. The paper’s use of consistency more closely
 aligns with the “C” in ACID, the set of database properties.
 
 ### Q3
